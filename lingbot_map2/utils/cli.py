@@ -9,9 +9,9 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from ..models import load_model
 from .checkpoint import CheckpointConfig, checkpoint_paths
 from .load_fn import image_paths, uniform_keyframe_ids
-from ..models import load_model
 
 
 def write_manifest(path, metadata):
@@ -31,6 +31,12 @@ def main(argv=None):
     inputs.add_argument("--image-list", help="ordered JSON list of image paths")
     parser.add_argument("--output", required=True, help="new output directory")
     parser.add_argument("--device", default="cuda:0")
+    parser.add_argument(
+        "--attention-backend",
+        choices=("auto", "flashinfer", "aiter", "vllm"),
+        default="auto",
+        help="paged online attention backend (auto: AITER on ROCm, FlashInfer on CUDA)",
+    )
     parser.add_argument("--width", type=int)
     parser.add_argument("--height", type=int)
     parser.add_argument(
@@ -77,6 +83,7 @@ def main(argv=None):
         height=args.height,
         compile=args.compile,
         max_frames=args.max_frames,
+        attention_backend=args.attention_backend,
     )
     output.mkdir(parents=True, exist_ok=False)
     metadata = dict(

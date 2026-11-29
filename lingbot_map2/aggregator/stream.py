@@ -13,7 +13,7 @@ from .base import finish_global, join_images, pack_tokens, unpack_tokens
 
 
 def prepare_global(block, tokens, rope):
-    batch, frames, patches, channels = tokens.shape
+    _batch, frames, patches, _channels = tokens.shape
     packed = pack_tokens(tokens, 5)
     frequencies = pack_tokens(rope.reshape(1, 1, frames, patches, -1), 5)
     query, key, value = block.attn.project(block.norm1(packed))
@@ -54,6 +54,22 @@ class Stream:
             raise RuntimeError("stream is closed or no longer owns this model")
         if self.model._native.training:
             raise RuntimeError("model must remain in eval mode")
+
+    def _create_paged_cache(self, prefix_kv, patches, device):
+        key = prefix_kv[0][0]
+        pool = PagedKVCache(
+            layers=len(prefix_kv),
+            heads=key.shape[1],
+            dim=key.shape[-1],
+            patches=patches - 5,
+            scale=self.model.config.scale_frames,
+            window=self.model.config.sliding_window,
+            capacity=self.model.config.max_frames,
+            device=device,
+            offload_kv=self._offload_kv,
+            attention_backend=self.model.attention_backend,
+        )
+        return pool
 
     @torch.inference_mode()
     def online(self, frame, *, persistent=True):
@@ -160,18 +176,7 @@ class Stream:
             return result
         pool = self._paged
         if pool is None:
-            key = prefix_kv[0][0]
-            pool = PagedKVCache(
-                layers=len(prefix_kv),
-                heads=key.shape[1],
-                dim=key.shape[-1],
-                patches=patches - 5,
-                scale=self.model.config.scale_frames,
-                window=self.model.config.sliding_window,
-                capacity=self.model.config.max_frames,
-                device=images.device,
-                offload_kv=self._offload_kv,
-            )
+            pool = self._create_paged_cache(prefix_kv, patches, images.device)
             for index in range(count):
                 pool.begin()
                 for layer in range(len(prefix_kv)):
@@ -188,6 +193,7 @@ class Stream:
         else:
             pool.commit()
         self._paged = pool
+        self.model.metadata["attention_backend_resolved"] = pool.attention_backend
         self._camera = camera
         self._count += count
         self._pending.clear()

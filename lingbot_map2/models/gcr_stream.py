@@ -2,26 +2,94 @@
 
 """Public API for the pure causal LingBot-Map2 streaming release."""
 
+import importlib.metadata
+import importlib.util
 from dataclasses import replace
 from functools import partial
 from pathlib import Path
+
 import numpy as np
 import torch
 
 from ..utils.checkpoint import resolve_checkpoint
-from ..utils.compilation import _cached_encoder_rope, _cached_depth_position
+from ..utils.compilation import _cached_depth_position, _cached_encoder_rope
 from ..utils.load_fn import cover_resize, load_images
+
+_ATTENTION_BACKENDS = frozenset({"auto", "flashinfer", "aiter", "vllm"})
+
+
+def _validate_attention_backend(attention_backend):
+    if attention_backend not in _ATTENTION_BACKENDS:
+        raise ValueError("attention_backend must be auto, flashinfer, aiter or vllm")
+
+
+def _preflight_attention_backend(attention_backend):
+    rocm = torch.version.hip is not None
+    resolved = attention_backend
+    if resolved == "auto":
+        resolved = "aiter" if rocm else "flashinfer"
+    if resolved == "aiter":
+        if not rocm:
+            raise RuntimeError("the aiter backend requires ROCm PyTorch")
+        if importlib.util.find_spec("kernels") is None:
+            prefix = "auto resolved to aiter; " if attention_backend == "auto" else ""
+            raise RuntimeError(
+                prefix + "aiter requires the Hugging Face kernels package; install "
+                "the `kernels` package before loading the model"
+            )
+    elif resolved == "vllm":
+        if not rocm:
+            raise RuntimeError("the vllm backend requires ROCm PyTorch")
+        if importlib.util.find_spec("vllm") is None:
+            raise RuntimeError(
+                "vllm requires the ROCm vLLM package; install a ROCm-compatible "
+                "vLLM build before loading the model"
+            )
+    elif importlib.util.find_spec("flashinfer") is None:
+        raise RuntimeError(
+            "flashinfer requires FlashInfer; install `flashinfer-python` before "
+            "loading the model"
+        )
+    return resolved
+
+
+def runtime_package_versions(resolved_backend):
+    """Return only packages applicable to the resolved attention runtime."""
+    package = {
+        "flashinfer": "flashinfer-python",
+        "aiter": "kernels",
+        "vllm": "vllm",
+    }[resolved_backend]
+    return {
+        name: importlib.metadata.version(name) for name in ("torch", "numpy", package)
+    }
 
 
 class GCRStream:
     """Online reconstruction model with one active stream."""
 
-    def __init__(self, native, config, metadata=None, *, width=None, height=None):
+    def __init__(
+        self,
+        native,
+        config,
+        metadata=None,
+        *,
+        width=None,
+        height=None,
+        attention_backend="auto",
+    ):
+        _validate_attention_backend(attention_backend)
         self._native = native
         self.config = config
         self.metadata = metadata or {}
         self.width = config.width if width is None else width
         self.height = config.height if height is None else height
+        self.attention_backend = _preflight_attention_backend(attention_backend)
+        self.metadata.update(
+            attention_backend_requested=attention_backend,
+            attention_backend_resolved=self.attention_backend,
+            versions=runtime_package_versions(self.attention_backend),
+        )
         if any(
             type(x) is not int or x <= 0 or x % 16 for x in (self.width, self.height)
         ):
@@ -92,18 +160,29 @@ class GCRStream:
             raise ValueError("compilation requires a CUDA model")
         if self._compiled is not None:
             return self
-        from ..aggregator.stream import prepare_global
         from ..aggregator.base import finish_global
+        from ..aggregator.stream import prepare_global
 
         agg = self._native.aggregator
         for block in [*agg.frame_blocks, *agg.patch_embed.blocks]:
             block.forward = torch.compile(block.forward, mode="reduce-overhead")
+        for block in self._native.camera_head.trunk:
+            block._compiled_forward = torch.compile(
+                block._forward_tensor,
+                mode="max-autotune-no-cudagraphs",
+                dynamic=True,
+            )
         if agg.patch_embed.rope_embed is not None:
             rope = agg.patch_embed.rope_embed
             rope.forward = _cached_encoder_rope(rope)
         if self._native.depth_head is not None:
             head = self._native.depth_head
             head._apply_pos_embed = _cached_depth_position(head)
+            head._forward_impl = torch.compile(
+                head._forward_impl,
+                mode="max-autotune-no-cudagraphs",
+                dynamic=False,
+            )
         self._compiled = [
             (
                 torch.compile(partial(prepare_global, block), mode="reduce-overhead"),
@@ -166,8 +245,11 @@ def load_model(
     compile=True,
     max_frames=None,
     backbone_bf16=False,
+    attention_backend="auto",
 ):
     """Load the published causal weights/config pair. No default weights exist."""
+    _validate_attention_backend(attention_backend)
+    _preflight_attention_backend(attention_backend)
     path, spec, config_path = resolve_checkpoint(checkpoint, config)
     target = torch.device(device)
     if target.type != "cuda" or not torch.cuda.is_available():
@@ -210,7 +292,9 @@ def load_model(
         "checkpoint_config_path": str(config_path),
         "temporal_capacity": capacity,
         "depth_enabled": depth,
-        "attention": "SDPA initialization/frame attention; FlashInfer FA2 paged online",
+        "attention": (
+            "SDPA initialization/frame attention; selectable paged online backend"
+        ),
         "precision": (
             "BF16 backbone Linear/Conv2d weights; FP32 norms, Camera4 and DPT"
             if backbone_bf16
@@ -219,6 +303,11 @@ def load_model(
         "compile": False,
     }
     model = GCRStream(
-        native, replace(spec, max_frames=capacity), metadata, width=width, height=height
+        native,
+        replace(spec, max_frames=capacity),
+        metadata,
+        width=width,
+        height=height,
+        attention_backend=attention_backend,
     )
     return model.compile() if compile else model
