@@ -18,6 +18,15 @@ def _load_artifact_verifier():
     return module
 
 
+def _load_output_publisher():
+    path = Path(__file__).parents[1] / "deploy/mi210/publish_output.py"
+    spec = importlib.util.spec_from_file_location("mi210_publish_output", path)
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def test_deployment_snapshot_excludes_unverified_python_and_is_immutable(tmp_path):
     verifier = _load_artifact_verifier()
     source = tmp_path / "source"
@@ -65,8 +74,43 @@ def test_deployment_launcher_mounts_only_snapshots_and_dedicated_output_staging(
     assert '"$SCRATCH/inductor:/eval/cache-maxauto"' in launcher
     assert '"$SCRATCH/triton:/eval/triton-maxauto"' in launcher
     assert '"$OUTPUT_STAGING:/output"' in launcher
+    assert "--entrypoint /bin/sh" in launcher
+    assert '--user "$(id -u):$(id -g)"' in launcher
+    assert "--read-only" in launcher
+    assert '--device="$RENDER_NODE"' in launcher
+    assert "--device=/dev/dri" not in launcher
+    assert "ROCR_VISIBLE_DEVICES" not in launcher
+    assert "HIP_VISIBLE_DEVICES" not in launcher
+    assert "publish_output.py" in launcher
+    assert 'mv "$OUTPUT_STAGING/$OUTPUT_NAME" "$OUTPUT"' not in launcher
+    assert (
+        '"$SCRATCH/source/deploy/mi210/entrypoint.sh:/mi210-entrypoint.sh:ro"'
+        in launcher
+    )
     assert '"$SOURCE_ROOT:/workspace:ro"' not in launcher
     assert '"$OUTPUT_PARENT:/output"' not in launcher
+
+
+def test_output_publication_is_atomic_and_never_replaces_existing_target(tmp_path):
+    publisher = _load_output_publisher()
+    staging = tmp_path / ".staging"
+    source = staging / "run"
+    source.mkdir(parents=True)
+    (source / "manifest.json").write_text("source")
+    target = tmp_path / "run"
+    target.mkdir()
+    (target / "owner").write_text("existing")
+
+    with pytest.raises(FileExistsError):
+        publisher.publish(source, target)
+    assert source.is_dir()
+    assert (target / "owner").read_text() == "existing"
+
+    (target / "owner").unlink()
+    target.rmdir()
+    publisher.publish(source, target)
+    assert not source.exists()
+    assert (target / "manifest.json").read_text() == "source"
 
 
 def test_infer_cli_forwards_attention_backend_and_records_requested_backend(

@@ -68,13 +68,37 @@ mv "$SCRATCH/artifacts/triton" "$SCRATCH/triton"
 rmdir "$SCRATCH/artifacts"
 
 KFD_GID=$(stat -c '%g' /dev/kfd)
-DRI_GID=$(stat -c '%g' /dev/dri/renderD128)
+case "$GPU" in *[!0-9]*|'') echo 'gpu must be a physical ROCm index' >&2; exit 1 ;; esac
+GPU_BUS=$(rocm-smi --showbus --json | python3 -c '
+import json, sys
+row = json.load(sys.stdin).get(f"card{sys.argv[1]}")
+if not row or "PCI Bus" not in row:
+    raise SystemExit(f"physical ROCm GPU {sys.argv[1]} not found")
+print(row["PCI Bus"].lower())
+' "$GPU")
+RENDER_NODE=$(python3 -c '
+import sys
+from pathlib import Path
+bus = sys.argv[1]
+matches = [
+    path for path in Path("/sys/class/drm").glob("renderD*")
+    if (path / "device").resolve().name.lower() == bus
+    and (path / "device/vendor").read_text().strip().lower() == "0x1002"
+]
+if len(matches) != 1:
+    raise SystemExit(f"expected one AMD render node for {bus}, got {len(matches)}")
+print(f"/dev/dri/{matches[0].name}")
+' "$GPU_BUS")
+[ -c "$RENDER_NODE" ] || { echo "missing render node: $RENDER_NODE" >&2; exit 1; }
+DRI_GID=$(stat -c '%g' "$RENDER_NODE")
 
 IMAGE='vllm/vllm-openai-rocm@sha256:3cb773d23f063afa86291ef75773cdd486154ddea94c213300f4ed7cc42b7af1'
 docker run --rm \
-  --device=/dev/kfd --device=/dev/dri \
+  --user "$(id -u):$(id -g)" \
+  --read-only --security-opt no-new-privileges \
+  --tmpfs /tmp:rw,nosuid,nodev,size=4g \
+  --device=/dev/kfd --device="$RENDER_NODE" \
   --group-add "$KFD_GID" --group-add "$DRI_GID" \
-  -e "ROCR_VISIBLE_DEVICES=$GPU" -e HIP_VISIBLE_DEVICES=0 \
   -e PYTHONPATH=/workspace \
   -e TORCHINDUCTOR_CACHE_DIR=/eval/cache-maxauto \
   -e TRITON_CACHE_DIR=/eval/triton-maxauto \
@@ -85,8 +109,9 @@ docker run --rm \
   -v "$SCRATCH/inductor:/eval/cache-maxauto" \
   -v "$SCRATCH/triton:/eval/triton-maxauto" \
   -v "$SCRATCH/source/deploy/mi210/entrypoint.sh:/mi210-entrypoint.sh:ro" \
-  --entrypoint /mi210-entrypoint.sh \
+  --entrypoint /bin/sh \
   "$IMAGE" \
+  /mi210-entrypoint.sh \
   python /workspace/infer.py \
     --checkpoint /model/model_weights.pt \
     --config /model/config.json \
@@ -106,4 +131,5 @@ if manifest.get("attention_backend_requested") != "vllm":
 if manifest.get("attention_backend_resolved") != "vllm":
     raise SystemExit("output manifest did not resolve vllm")
 PY
-mv "$OUTPUT_STAGING/$OUTPUT_NAME" "$OUTPUT"
+python3 "$SCRATCH/source/deploy/mi210/publish_output.py" \
+  "$OUTPUT_STAGING/$OUTPUT_NAME" "$OUTPUT"

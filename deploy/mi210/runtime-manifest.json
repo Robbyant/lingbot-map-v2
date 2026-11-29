@@ -16,13 +16,13 @@
   "source": {
     "upstream_base_commit": "603cbfb6ef8d18d35d900eea87df63a7adbfe1bc",
     "aggregate_algorithm": "sha256 over sorted UTF-8 path\\0decimal-size\\0file-sha256\\n records",
-    "aggregate_sha256": "05ea2ce3265cdc8b17bca8f94101488ddd314da2cd5d44668070f1c945d58461"
+    "aggregate_sha256": "78bd05ea7ed34f2d2a9ef77c694077fd4cd78131c3bc1a0f3f30ee85d2969cfd"
   },
   "compile_cache": {
     "schema": 2,
-    "files": 24649,
-    "bytes": 738959635,
-    "aggregate_sha256": "a942ce02f2feaa20a92c76b27c36899d8ae09fffffa5f9e66d7465750c25aeac"
+    "files": 26235,
+    "bytes": 821343356,
+    "aggregate_sha256": "a2eab25b68d82210d316595cf960035288cf8c9a5fda1b9823f2a0c94b94aea2"
   },
   "attention_backend": "vllm"
 }
