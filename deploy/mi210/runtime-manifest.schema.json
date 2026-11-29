@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://robbyant.com/schemas/lingbot-map2-mi210-runtime-v1.json",
+  "title": "LingBot-Map2 MI210 qualified runtime binding",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "status", "image", "runtime", "gpu", "source", "compile_cache", "attention_backend"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "status": {"const": "optional-experimental-qualified-candidate"},
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reference", "digest"],
+      "properties": {
+        "reference": {"type": "string", "pattern": "@sha256:[0-9a-f]{64}$"},
+        "digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["torch", "hip"],
+      "properties": {"torch": {"const": "2.13.0+rocm10.0.0"}, "hip": {"const": "7.15.26333"}}
+    },
+    "gpu": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["count", "architecture"],
+      "properties": {"count": {"const": 1}, "architecture": {"const": "gfx90a"}}
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["upstream_base_commit", "aggregate_algorithm", "aggregate_sha256"],
+      "properties": {
+        "upstream_base_commit": {"pattern": "^[0-9a-f]{40}$"},
+        "aggregate_algorithm": {"type": "string"},
+        "aggregate_sha256": {"pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "compile_cache": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "files", "bytes", "aggregate_sha256"],
+      "properties": {
+        "schema": {"const": 2},
+        "files": {"const": 24649},
+        "bytes": {"const": 738959635},
+        "aggregate_sha256": {"const": "a942ce02f2feaa20a92c76b27c36899d8ae09fffffa5f9e66d7465750c25aeac"}
+      }
+    },
+    "attention_backend": {"const": "vllm"}
+  }
+}

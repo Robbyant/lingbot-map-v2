@@ -1,0 +1,109 @@
+#!/bin/sh
+set -eu
+
+usage() {
+  cat >&2 <<'EOF'
+Usage: launch.sh --source-root PATH --inductor-cache PATH --triton-cache PATH \
+  --model-dir PATH --images PATH --output PATH --gpu PHYSICAL_INDEX [--verify-only]
+
+The cache paths are mandatory immutable lower trees; no host path is guessed.
+The output path must not exist. The launch always uses --attention-backend vllm.
+EOF
+  exit 2
+}
+
+SOURCE_ROOT=
+INDUCTOR_CACHE=
+TRITON_CACHE=
+MODEL_DIR=
+IMAGES=
+OUTPUT=
+GPU=
+VERIFY_ONLY=0
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    --source-root) [ "$#" -ge 2 ] || usage; SOURCE_ROOT=$2; shift 2 ;;
+    --inductor-cache) [ "$#" -ge 2 ] || usage; INDUCTOR_CACHE=$2; shift 2 ;;
+    --triton-cache) [ "$#" -ge 2 ] || usage; TRITON_CACHE=$2; shift 2 ;;
+    --model-dir) [ "$#" -ge 2 ] || usage; MODEL_DIR=$2; shift 2 ;;
+    --images) [ "$#" -ge 2 ] || usage; IMAGES=$2; shift 2 ;;
+    --output) [ "$#" -ge 2 ] || usage; OUTPUT=$2; shift 2 ;;
+    --gpu) [ "$#" -ge 2 ] || usage; GPU=$2; shift 2 ;;
+    --verify-only) VERIFY_ONLY=1; shift ;;
+    *) usage ;;
+  esac
+done
+
+[ -n "$SOURCE_ROOT" ] && [ -n "$INDUCTOR_CACHE" ] && [ -n "$TRITON_CACHE" ] || usage
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+SOURCE_ROOT=$(realpath "$SOURCE_ROOT")
+INDUCTOR_CACHE=$(realpath "$INDUCTOR_CACHE")
+TRITON_CACHE=$(realpath "$TRITON_CACHE")
+
+SCRATCH=$(mktemp -d "${TMPDIR:-/tmp}/lingbot-mi210.XXXXXX")
+trap 'rm -rf "$SCRATCH"' EXIT HUP INT TERM
+python3 "$SCRIPT_DIR/verify_artifacts.py" \
+  --source-root "$SOURCE_ROOT" \
+  --inductor-cache "$INDUCTOR_CACHE" \
+  --triton-cache "$TRITON_CACHE" \
+  --snapshot-root "$SCRATCH/artifacts"
+[ "$VERIFY_ONLY" -eq 0 ] || exit 0
+
+[ -n "$MODEL_DIR" ] && [ -n "$IMAGES" ] && [ -n "$OUTPUT" ] && [ -n "$GPU" ] || usage
+MODEL_DIR=$(realpath "$MODEL_DIR")
+IMAGES=$(realpath "$IMAGES")
+[ -f "$MODEL_DIR/model_weights.pt" ] || { echo 'missing model_weights.pt' >&2; exit 1; }
+[ -f "$MODEL_DIR/config.json" ] || { echo 'missing config.json' >&2; exit 1; }
+[ -d "$IMAGES" ] || { echo 'images must be a directory' >&2; exit 1; }
+[ ! -e "$OUTPUT" ] || { echo 'output must not exist' >&2; exit 1; }
+OUTPUT_PARENT=$(realpath "$(dirname -- "$OUTPUT")")
+OUTPUT_NAME=$(basename -- "$OUTPUT")
+case "$OUTPUT_NAME" in ''|.|..) echo 'invalid output name' >&2; exit 1 ;; esac
+OUTPUT_STAGING=$(mktemp -d "$OUTPUT_PARENT/.lingbot-$OUTPUT_NAME.XXXXXX")
+trap 'rm -rf "$SCRATCH" "$OUTPUT_STAGING"' EXIT HUP INT TERM
+
+mv "$SCRATCH/artifacts/source" "$SCRATCH/source"
+mv "$SCRATCH/artifacts/inductor" "$SCRATCH/inductor"
+mv "$SCRATCH/artifacts/triton" "$SCRATCH/triton"
+rmdir "$SCRATCH/artifacts"
+
+KFD_GID=$(stat -c '%g' /dev/kfd)
+DRI_GID=$(stat -c '%g' /dev/dri/renderD128)
+
+IMAGE='vllm/vllm-openai-rocm@sha256:3cb773d23f063afa86291ef75773cdd486154ddea94c213300f4ed7cc42b7af1'
+docker run --rm \
+  --device=/dev/kfd --device=/dev/dri \
+  --group-add "$KFD_GID" --group-add "$DRI_GID" \
+  -e "ROCR_VISIBLE_DEVICES=$GPU" -e HIP_VISIBLE_DEVICES=0 \
+  -e PYTHONPATH=/workspace \
+  -e TORCHINDUCTOR_CACHE_DIR=/eval/cache-maxauto \
+  -e TRITON_CACHE_DIR=/eval/triton-maxauto \
+  -v "$SCRATCH/source:/workspace:ro" \
+  -v "$MODEL_DIR:/model:ro" \
+  -v "$IMAGES:/input:ro" \
+  -v "$OUTPUT_STAGING:/output" \
+  -v "$SCRATCH/inductor:/eval/cache-maxauto" \
+  -v "$SCRATCH/triton:/eval/triton-maxauto" \
+  -v "$SCRATCH/source/deploy/mi210/entrypoint.sh:/mi210-entrypoint.sh:ro" \
+  --entrypoint /mi210-entrypoint.sh \
+  "$IMAGE" \
+  python /workspace/infer.py \
+    --checkpoint /model/model_weights.pt \
+    --config /model/config.json \
+    --images /input \
+    --output "/output/$OUTPUT_NAME" \
+    --attention-backend vllm
+
+python3 - "$OUTPUT_STAGING/$OUTPUT_NAME/manifest.json" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+path = Path(sys.argv[1])
+manifest = json.loads(path.read_text())
+if manifest.get("attention_backend_requested") != "vllm":
+    raise SystemExit("output manifest did not request vllm")
+if manifest.get("attention_backend_resolved") != "vllm":
+    raise SystemExit("output manifest did not resolve vllm")
+PY
+mv "$OUTPUT_STAGING/$OUTPUT_NAME" "$OUTPUT"

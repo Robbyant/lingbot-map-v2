@@ -9,9 +9,14 @@ description = "LingBot-Map2 pure causal online streaming inference"
 readme = "README.md"
 requires-python = ">=3.10"
 license-files = ["LICENSE.txt", "LICENSES/*.txt", "LICENSES/THIRD_PARTY.md"]
-dependencies = ["torch>=2.8", "numpy", "Pillow", "opencv-python", "einops", "flashinfer-python"]
+dependencies = ["torch>=2.8", "numpy", "Pillow", "opencv-python", "einops"]
 
 [project.optional-dependencies]
+cuda = ["flashinfer-python"]
+rocm-aiter = ["kernels"]
+# ROCm vLLM wheels are installed from AMD/upstream's qualified index or image;
+# this extra expresses the Python dependency when that index is configured.
+rocm-vllm = ["vllm"]
 benchmark = ["scipy>=1.11", "open3d>=0.19", "PyYAML>=6"]
 vis = ["viser>=1.1,<2", "matplotlib", "onnxruntime", "trimesh", "imageio-ffmpeg"]
 
