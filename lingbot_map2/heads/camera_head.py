@@ -4,18 +4,43 @@
 
 import torch
 from torch import nn
+from torch.nn import functional as F
 
 from ..layers.block import Block
-from torch.nn import functional as F
-from .head_act import activate_pose
 from ..layers.mlp import Mlp
+from .head_act import activate_pose
 
 
 class CameraBlock(Block):
     def __init__(self, dim, num_heads):
         super().__init__(dim, num_heads, qk_norm=False)
+        self._compiled_forward = None
+
+    def _forward_tensor(self, x, old_key, old_value):
+        """Complete tensor-only Camera path with a symbolic cache length."""
+        q, k, v = self.attn.project(self.norm1(x))
+        new_key = torch.cat((old_key, k.unsqueeze(3)), dim=2)
+        new_value = torch.cat((old_value, v.unsqueeze(3)), dim=2)
+        key = new_key.flatten(2, 3)
+        value = new_value.flatten(2, 3)
+        visible = torch.ones(
+            x.shape[0], 1, q.shape[2], key.shape[2], dtype=torch.bool, device=x.device
+        )
+        output = F.scaled_dot_product_attention(q, key, value, attn_mask=visible)
+        output = output.transpose(1, 2).reshape(x.shape)
+        x = x + self.ls1(self.attn.proj_drop(self.attn.proj(output)))
+        x = x + self.ls2(self.mlp(self.norm2(x)))
+        return x, new_key, new_value
 
     def forward(self, x, bank, layer):
+        key_name, value_name = f"k_{layer}", f"v_{layer}"
+        if self._compiled_forward is not None and key_name in bank:
+            output, key, value = self._compiled_forward(
+                x, bank[key_name], bank[value_name]
+            )
+            # Publish only after the full compiled graph succeeds.
+            bank[key_name], bank[value_name] = key, value
+            return output
         q, k, v = self.attn.project(self.norm1(x))
         # Each iteration has its own chronological Camera cache. Assign fresh
         # tensors, so the enclosing stream can discard a failed transaction.
@@ -23,8 +48,8 @@ class CameraBlock(Block):
             value = value.unsqueeze(3)
             old = bank.get(name)
             bank[name] = value if old is None else torch.cat((old, value), dim=2)
-        key = bank[f"k_{layer}"].flatten(2, 3)
-        value = bank[f"v_{layer}"].flatten(2, 3)
+        key = bank[key_name].flatten(2, 3)
+        value = bank[value_name].flatten(2, 3)
         # Compute FP32 Camera attention with an explicit visibility mask.
         visible = torch.ones(
             x.shape[0], 1, q.shape[2], key.shape[2], dtype=torch.bool, device=x.device

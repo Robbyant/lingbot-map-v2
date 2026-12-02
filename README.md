@@ -116,10 +116,17 @@ pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cu128
 Clone or download this repository, then run from its root directory:
 
 ```bash
-pip install -e .
+# CUDA default (installs FlashInfer without making it a ROCm dependency):
+pip install -e ".[cuda]"
 ```
 
-FlashInfer is included in the package dependencies declared in [`pyproject.toml`](pyproject.toml). If your package mirror does not carry it, install it with `pip install --index-url https://pypi.org/simple flashinfer-python` before installing this package.
+The core package deliberately has no unconditional attention-runtime dependency.
+Use `pip install -e ".[cuda]"` for CUDA/FlashInfer, or on a qualified ROCm
+PyTorch installation use `pip install -e ".[rocm-aiter]"` for the default AITER
+route. The explicit vLLM route requires a compatible ROCm vLLM wheel/index
+(`pip install -e ".[rocm-vllm]"`; currently vLLM 0.34.x). Plain
+`pip install -e .` is available only when the required backend package is
+managed separately.
 
 **4. Install benchmark dependencies (optional)**
 
@@ -448,6 +455,7 @@ One active stream owns a model. Use the context manager or `stream.close()` to r
 | `--config` | `<checkpoint>.json` | Matching causal checkpoint configuration |
 | `--width`, `--height` | From configuration | Input size; each dimension must be divisible by 16 |
 | `--device` | `cuda:0` | Inference device |
+| `--attention-backend` | `auto` | `auto`, `flashinfer`, `aiter`, or `vllm`; auto selects AITER on ROCm and FlashInfer on CUDA |
 | `--compile` / `--no-compile` | Enabled | Compiled or eager streaming computation |
 | `--depth` / `--no-depth` | Enabled | Include depth and confidence, or return pose-only outputs |
 | `--keyframe-interval` | `ceil(N/320)` | Retain the prefix, then every N-th frame; all frames produce outputs |
@@ -525,6 +533,7 @@ Public resource links will be added here as they become available.
 | <a id="modelscope"></a>ModelScope | [Geometric Streaming Base Model](https://modelscope.cn/models/Robbyant/lingbot-map-v2) | Geometric streaming base model checkpoint mirror |
 | <a id="online-demo"></a>Online Demo | [Hugging Face Space](https://huggingface.co/spaces/robbyant/lingbot-v2-space) | Interactive browser-based 3D reconstruction demo |
 | Demo Video | [Watch on Hugging Face](https://huggingface.co/datasets/robbyant/lingbot-map-v2-demo/blob/main/demo.mp4) | English streaming reconstruction demo |
+
 
 ---
 
