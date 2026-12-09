@@ -122,6 +122,8 @@ class CameraHead(nn.Module):
 
     def forward(self, features, cache=None, *, index=None, fast_weights=None):
         tokens = self.token_norm(features[:, :, 0])
+        if index is not None:
+            from ..layers.rocm_camera import project_fp32
         if index is None:
             banks = (
                 [dict(bank) for bank in cache]
@@ -138,9 +140,14 @@ class CameraHead(nn.Module):
                 if prediction is None
                 else prediction.detach()
             )
-            shift, scale, gate = self.poseLN_modulation(
-                self.embed_pose(conditioning)
-            ).chunk(3, dim=-1)
+            if index is None:
+                shift, scale, gate = self.poseLN_modulation(
+                    self.embed_pose(conditioning)
+                ).chunk(3, dim=-1)
+            else:
+                embedding = self.embed_pose(conditioning)
+                activated = self.poseLN_modulation[0](embedding)
+                shift, scale, gate = project_fp32(activated, self.poseLN_modulation[1]).chunk(3, dim=-1)
             modulated = gate * (self.adaln_norm(tokens) * (1 + scale) + shift)
             modulated = modulated + tokens
             for layer, block in enumerate(self.trunk):

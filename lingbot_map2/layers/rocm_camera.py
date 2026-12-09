@@ -194,3 +194,33 @@ class CameraProjection:
     def __call__(self, x):
         result = gemv(x, self.weight, self.scale, self.bias, self.rows, self.warps)
         return result.reshape(*x.shape[:-1], self.weight.shape[0])
+
+
+@triton.jit
+def _fp32_matrix_vector(
+    X, W, Bias, Y, N: tl.constexpr, K: tl.constexpr,
+    R: tl.constexpr, BK: tl.constexpr,
+):
+    n = tl.program_id(0) * R + tl.arange(0, R)
+    k = tl.arange(0, BK)
+    x = tl.load(X + k, k < K, 0)
+    weight = tl.load(
+        W + n[:, None] * K + k[None, :],
+        (n[:, None] < N) & (k[None, :] < K),
+        0,
+    )
+    bias = tl.load(Bias + n, n < N, 0)
+    out = tl.sum(weight * x[None, :], 1) + bias
+    tl.store(Y + n, out, n < N)
+
+
+def project_fp32(x, layer):
+    """Linear projection for a single FP32 camera token on gfx942."""
+    n, k = layer.weight.shape
+    out = torch.empty((*x.shape[:-1], n), dtype=x.dtype, device=x.device)
+    rows = 16 if k < 128 else 4
+    _fp32_matrix_vector[(triton.cdiv(n, rows),)](
+        x.contiguous(), layer.weight, layer.bias, out,
+        n, k, rows, triton.next_power_of_2(k), num_warps=4,
+    )
+    return out
