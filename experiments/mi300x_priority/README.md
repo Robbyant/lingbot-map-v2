@@ -44,6 +44,7 @@ hf download robbyant/lingbot-map-v2-examples courthouse.tar university.tar \
   --repo-type dataset --revision 77831cf5b9ec3ff960d5e0833275d0a03e8bb258 \
   --local-dir "$assets"
 (
+  set -e
   cd "$assets"
   sha256sum -c <<'SHA256'
 12432e3c26e5ce50a367506dc2f2b56eff6dac34696d8e4c1613cfbebf54d1aa  courthouse.tar
@@ -85,7 +86,8 @@ report uses the downstream frozen replay outputs as an additional reference.
 
 ## Streaming API
 
-Load a matching checkpoint with `load_model(..., mi300x_fast=True)` and opt in
+Load the checkpoint and its config with
+`load_model(weights_path, config=config_path, mi300x_fast=True)` and opt in
 to graph replay with `model.create_stream(hip_graph=True)`. For a model loaded
 with `compile=False`, call `model.compile(mode="default")` before opening the
 stream if you want compilation. The captured INT8 camera path requires CPU

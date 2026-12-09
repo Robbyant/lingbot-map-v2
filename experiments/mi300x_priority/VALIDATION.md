@@ -1,5 +1,42 @@
 # MI300X profile validation
 
+## Public-input reproduction with 07509ea
+
+A fresh source export on Ubuntu 24.04 and Python 3.12 used the pinned public
+checkpoint and frame archives from the README. The run checked their SHA-256
+digests and extracted both frame archives into the new input directory. A new
+output directory provided empty Triton and Inductor caches. The run enabled
+full output capture and used repeat one as its depth reference for each scene.
+
+| Sequence | Repeat | Full-window FPS | P95 frame time |
+|---|---:|---:|---:|
+| Courthouse | 1 | 48.372 | 20.878 ms |
+| Courthouse | 2 | 48.449 | 20.889 ms |
+| University | 1 | 48.268 | 20.907 ms |
+| University | 2 | 48.167 | 20.999 ms |
+
+The maximum sampled depth difference between repeats was 0.1483%.
+A separate full comparison against the previously accepted frozen replay
+covered all 1,220 frames. Maximum depth relative error was 0.2667%,
+maximum absolute pose matrix error was 4.77e-07, and the largest error at
+a previously reported outlier location was 0.0257%. Every output was finite,
+with zero depth pixels above 1%.
+
+The direct MI300X API also loaded the published checkpoint with default
+compilation and enabled HIP Graph replay. Two transient attempts kept
+both the stream frame count and KV count unchanged. Committing the same
+frame advanced both counts by one. The transient and committed outputs
+had identical poses and intrinsics, with a maximum relative depth
+difference of 0.0725%.
+
+The ROCm suite passed five tests, including a rollback and retry over an
+unpublished KV page. The NVIDIA GB10 run rebuilt FlashInfer in an empty cache.
+Its three BF16 outputs matched upstream main byte-for-byte, and both had
+a maximum absolute error of 0.001953125 against SDPA. A small synthetic
+checkpoint covered strict loading, default CPU Hub and CUDA local loading,
+and eager camera outputs. The CUDA suite passed three tests and skipped
+three ROCm cases. With the GPU hidden, two CPU tests passed.
+
 ## Cold-cache validation of the pose modulation fix
 
 A serial versus parallel replay used the same camera token, frame index,
@@ -29,8 +66,7 @@ No depth pixel exceeded 1% relative error. The largest error at a prior
 outlier location was 0.0156%. Maximum translation and rotation differences
 were 5.36e-07 model units and 1.75e-05 degrees.
 
-The ROCm suite passed four tests, including tail-page and KV rollback
-coverage. One NVIDIA-only test was skipped. On GB10, the CUDA default
+The ROCm suite passed four tests, including tail-page coverage. One NVIDIA-only test was skipped. On GB10, the CUDA default
 FlashInfer path rebuilt from an empty cache and matched upstream main's
 SDPA comparison (maximum absolute error 0.001953125 over three BF16 frames).
 Three CUDA tests passed and two ROCm tests were skipped. Two tests passed
@@ -60,7 +96,7 @@ The worst observed error was in University's last frame (zero-based frame
 value was 3.976227. The corresponding University repeat passed the depth
 threshold. Full-window FPS measures frame index 80 onward.
 
-The ROCm tests passed four cases, including tail pages and KV rollback.
+The ROCm tests passed four cases, including tail-page coverage.
 The NVIDIA-only case was skipped. On an NVIDIA GB10, the CUDA default cache
 path rebuilt FlashInfer from an empty cache. The three-frame BF16 comparison
 against SDPA had the same maximum absolute error (0.001953125) as upstream
