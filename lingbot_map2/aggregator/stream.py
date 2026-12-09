@@ -2,6 +2,7 @@
 
 """Online streaming with a transactional paged KV cache."""
 
+from contextlib import nullcontext
 from typing import NamedTuple
 
 import numpy as np
@@ -116,13 +117,15 @@ class Stream:
             raise ValueError("the initialization prefix must be persistent")
         if self.frame_count >= self.model.config.max_frames:
             raise ValueError("committed temporal capacity reached; start a new stream")
-        if self.model._compiled is not None:
-            torch.compiler.cudagraph_mark_step_begin()
-        try:
-            return self._online(frame, persistent=persistent)
-        finally:
-            if self._paged is not None:
-                self._paged.rollback()
+        device = torch.cuda.device(self.model.device) if self.model._mi300x_fast else nullcontext()
+        with device:
+            if self.model._compiled is not None:
+                torch.compiler.cudagraph_mark_step_begin()
+            try:
+                return self._online(frame, persistent=persistent)
+            finally:
+                if self._paged is not None:
+                    self._paged.rollback()
 
     def _online(self, frame, *, persistent):
         image = self.model.prepare(frame)

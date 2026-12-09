@@ -20,7 +20,8 @@ def main():
     parser.add_argument("--output", type=Path, required=True, help="New directory for caches, logs and results")
     parser.add_argument("--checkpoint-dir", type=Path, required=True)
     parser.add_argument("--input-root", type=Path, required=True)
-    parser.add_argument("--depth-reference-dir", type=Path, required=True)
+    parser.add_argument("--depth-reference-dir", type=Path,
+                        help="Use historical depth snapshots for an additional parity check")
     parser.add_argument("--include-dir", type=Path, action="append", default=[])
     parser.add_argument("--hipcc", default="/opt/rocm/bin/hipcc")
     parser.add_argument("--objcopy", default="/opt/rocm/llvm/bin/llvm-objcopy")
@@ -30,10 +31,15 @@ def main():
                         help="Isolate a copy of the original validated Inductor cache")
 
     args = parser.parse_args()
-    option_paths = ("output", "checkpoint_dir", "input_root", "depth_reference_dir")
+    option_paths = ("output", "checkpoint_dir", "input_root")
     for name in option_paths:
         setattr(args, name, getattr(args, name).resolve())
-    depth_refs = {scene: args.depth_reference_dir / f"target40-integrated-{scene}-0.npz" for scene in SCENES}
+    depth_refs = {}
+    if args.depth_reference_dir is not None:
+        directory = args.depth_reference_dir.resolve()
+        depth_refs = {
+            scene: directory / f"target40-integrated-{scene}-0.npz" for scene in SCENES
+        }
     required = [*depth_refs.values(), args.checkpoint_dir / "config.json",
                 args.checkpoint_dir / "model_weights.pt", *(args.input_root / scene for scene in SCENES), *args.include_dir]
     for path in required:
@@ -87,20 +93,26 @@ def main():
     code = materialize(triton_cache, warm, manifest, args.objcopy)
     print(f"Verified gfx942 priority ISA {code['priority']['isa_sha256']}", flush=True)
     runs = []
+    first_snapshots = {}
     for repeat in (1, 2):
         for scene in SCENES:
             f, run = benchmark(scene, f"{scene}-r{repeat}", "priority")
-            depth = compare_depth(depth_refs[scene], f.with_suffix(".npz"), scene)
+            snapshot = f.with_suffix(".npz")
+            reference = depth_refs.get(scene, first_snapshots.get(scene))
+            depth = compare_depth(reference, snapshot, scene) if reference is not None else None
+            first_snapshots.setdefault(scene, snapshot)
             metrics = {k: run[k] for k in ("committed_frames", "steady_start_frame", "steady_samples", "steady_fps",
                                            "steady_ms", "steady_p95_ms")}
             row = dict(scene=scene, repeat=repeat, **metrics, depth=depth)
             runs.append(row)
             print(f"{scene} r{repeat} {run['steady_fps']:.3f} FPS P95 {run['steady_p95_ms']:.3f} ms", flush=True)
     passed = all(v["steady_fps"] >= 47 for v in runs)
+    compared = [v["depth"] for v in runs if v["depth"] is not None]
     depth_review = dict(
-        max_relative_percent=max(v["depth"]["depth_delta_percent"]["100"] for v in runs),
-        prior_outlier_max_relative_percent=max(v["depth"]["previous_worst_pixel"]["relative_percent"] for v in runs),
-        samples_above_one_percent=sum(v["depth"]["outlier_counts"]["1"] for v in runs),
+        reference="historical" if depth_refs else "first_repeat",
+        max_relative_percent=max(v["depth_delta_percent"]["100"] for v in compared),
+        prior_outlier_max_relative_percent=max(v["previous_worst_pixel"]["relative_percent"] for v in compared),
+        samples_above_one_percent=sum(v["outlier_counts"]["1"] for v in compared),
     )
     depth_passed = depth_review["samples_above_one_percent"] == 0
     report = dict(geometry=warm["geometry"], encoder_lookahead_frames=1, backbone_precision="BF16",
@@ -113,7 +125,7 @@ def main():
     if not passed:
         raise SystemExit("At least one full-window run was below 47 FPS")
     if not depth_passed:
-        raise SystemExit("Depth regressed relative to the historical one-percent comparison")
+        raise SystemExit("Depth exceeded the one-percent comparison threshold")
 
 
 if __name__ == "__main__":

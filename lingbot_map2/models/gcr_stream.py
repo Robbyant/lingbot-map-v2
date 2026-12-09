@@ -188,11 +188,13 @@ class GCRStream:
             _require_mi300x(self.device)
             if offload_kv:
                 raise ValueError("the experimental MI300X profile does not offload KV")
-        if hip_graph and (
-            not self._mi300x_fast
-            or self._compile_mode not in (None, "default", "max-autotune-no-cudagraphs")
-        ):
+        if hip_graph and not self._mi300x_fast:
             raise ValueError("HIP graph replay requires the experimental MI300X profile")
+        if hip_graph and self._compile_mode not in (None, "default", "max-autotune-no-cudagraphs"):
+            raise ValueError(
+                "HIP graph replay requires compilation without Inductor graphs. "
+                "Reload with compile=False or mi300x_fast=True and the default compile options."
+            )
         stream = Stream(
             self,
             output_device=output_device,
@@ -341,4 +343,6 @@ def load_model(
         native, replace(spec, max_frames=capacity), metadata,
         width=width, height=height, mi300x_fast=mi300x_fast,
     )
-    return model.compile() if compile else model
+    if compile:
+        return model.compile(mode="default") if mi300x_fast else model.compile()
+    return model
