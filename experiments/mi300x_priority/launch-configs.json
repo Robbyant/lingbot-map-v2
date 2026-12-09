@@ -1,0 +1,3132 @@
+{
+  "kernels": {
+    "00a97c63d5b63acd8ead4e7ab9f5255fa280bb839c1639a49b2754addaca8611": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 512
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 4
+      },
+      "name": "triton_poi_fused__to_copy_all_arange_clamp_cos_div_gt_mul_pow_repeat_scalar_tensor_sin_sub_unsqueeze_view_where_4",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_ptr0": "*i64",
+        "in_ptr1": "*i64",
+        "in_ptr2": "*i64",
+        "out_ptr0": "*fp32",
+        "out_ptr1": "*fp32",
+        "out_ptr2": "*fp32",
+        "out_ptr3": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 524288
+      },
+      "source_sha256": "dc1be43363dfa2a4eca2543e720125a1ae3a069ed57f81c62d420d5b3b168bed"
+    },
+    "00f19a2f01d6cfbdec1acf77ba456e77e5377d920636b45a2e744b465459f96c": {
+      "config": {
+        "kwargs": {},
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 2,
+        "num_warps": 4
+      },
+      "name": "triton_tem_fused__to_copy__unsafe_index_add_arange_clamp_clone_convolution_mul_relu_sub_view_10",
+      "signature": {
+        "arg_A": "*fp32",
+        "arg_B": "*fp32",
+        "in_ptr0": "*fp32",
+        "out_ptr0": "*fp32"
+      },
+      "size_hints": null,
+      "source_sha256": "12e73e4daf337e992c29fe0b3c8f473af564f1b9909dfe18e5d9568f1f8b4378"
+    },
+    "020c843e90381e7b763851b68f9b69060d082af770e421938a44cb663eea48be": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 128,
+          "YBLOCK": 16
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 4
+      },
+      "name": "triton_poi_fused__to_copy_arange_cat_cos_div_expand_linspace_mul_permute_pow_reciprocal_select_sin_stack_unsqueeze_view_37",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "YBLOCK": "constexpr",
+        "in_out_ptr0": "*fp32",
+        "in_ptr0": "*fp64",
+        "in_ptr1": "*fp64",
+        "xnumel": "i32",
+        "ynumel": "i32"
+      },
+      "size_hints": {
+        "x": 128,
+        "y": 262144
+      },
+      "source_sha256": "f288db050b136190c4a77f0e0ba49ccc39250a755b9a1a30cbddf8406aca744c"
+    },
+    "02ca445eb706134134cfcee3796c9bf44a5a4902496aeb9d19c7dbd51341612f": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 2048,
+          "waves_per_eu": 2
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 2
+      },
+      "name": "triton_poi_fused_add_convolution_native_layer_norm_permute_slice_view_16",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*fp32",
+        "in_ptr0": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 2097152
+      },
+      "source_sha256": "541ab60a02cc4a0dd4708be6dc9325b40ff874b77b1042cc1d8beb4bb18b3d20"
+    },
+    "0505e34b13a3630a5c64d255cff766465a05491bf331f289e0cd4ed6a4c9e577": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 2048,
+          "waves_per_eu": 1
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 2
+      },
+      "name": "triton_poi_fused__to_copy__unsafe_index_add_arange_clamp_clone_convolution_mul_relu_sub_view_15",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*fp32",
+        "in_ptr0": "*fp32",
+        "in_ptr1": "*fp32",
+        "in_ptr2": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 2097152
+      },
+      "source_sha256": "ffaec043611f227395e690a04ded844569dc923b7cd4358b5e1272ec4226ae86"
+    },
+    "07fcac8110babe2d4420b797f5f576926e3417d4510f46257ffe7097c4fcdbbe": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 32
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 4
+      },
+      "name": "triton_per_fused__to_copy_native_layer_norm_permute_unbind_view_1",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_ptr0": "*bf16",
+        "in_ptr1": "*fp32",
+        "in_ptr2": "*fp32",
+        "out_ptr2": "*fp32",
+        "r0_numel": "i32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "r0_": 64,
+        "x": 131072
+      },
+      "source_sha256": "60fb7dbce8292f28c49bbd7aabb9c3837bf5defbd066409f3199e3c552e23819"
+    },
+    "07fcf42494e05486a2addffc02e36f7beba453cb0bf2b5e44e6c049d9e995540": {
+      "config": {
+        "kwargs": {},
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 2,
+        "num_warps": 4
+      },
+      "name": "triton_tem_fused_convolution_native_layer_norm_permute_slice_view_23",
+      "signature": {
+        "arg_A": "*fp32",
+        "arg_B": "*fp32",
+        "in_ptr0": "*fp32",
+        "out_ptr0": "*fp32"
+      },
+      "size_hints": null,
+      "source_sha256": "31225f0083f821e78cdd77fcadf299c30da24ac519543345a0bb0ccb910c5cb7"
+    },
+    "0a169f7f6d811c268ca78a087251012f4184c3a57526cf84b8f4e505b02a09aa": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 2048,
+          "waves_per_eu": 1
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 2,
+        "num_warps": 8
+      },
+      "name": "triton_poi_fused_mul_1",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_ptr0": "*bf16",
+        "in_ptr1": "*bf16",
+        "out_ptr0": "*bf16",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 4096
+      },
+      "source_sha256": "b76cf778689df5a88a99c9b9a51967afb702ff0b1a93a11673cc9449cbca5e9b"
+    },
+    "0de3bde344173987e6645ed88925866c3733c66c01621b56b170dccdbbd1aef4": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 2048,
+          "waves_per_eu": 8
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 4
+      },
+      "name": "triton_poi_fused_add_convolution_native_layer_norm_permute_slice_view_15",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*fp32",
+        "in_ptr0": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 524288
+      },
+      "source_sha256": "a549bf9bc9e5d00ac42449633cf3e09b9c24c33923f282086464add749300897"
+    },
+    "0e71420335de0ebfae3695abacc7d87313e20059c690eb56ed22ab38d334ad11": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 8192,
+          "waves_per_eu": 2
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 8
+      },
+      "name": "triton_poi_fused_add_convolution_mul_native_layer_norm_permute_slice_unsqueeze_view_27",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*fp32",
+        "in_ptr0": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 2097152
+      },
+      "source_sha256": "a284304b113308e32154553a45a4a656e895ebe3eeac3bfb3e93272e2ef1e369"
+    },
+    "0fa56733a8d131920710b83f1a5a1805e64d00b475c6c543d0f2e65aadcfbd7e": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 1
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 1
+      },
+      "name": "triton_per_fused__to_copy_add_addmm_mul_native_layer_norm_view_1",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_ptr0": "*fp32",
+        "in_ptr1": "*bf16",
+        "in_ptr2": "*bf16",
+        "in_ptr3": "*fp32",
+        "in_ptr4": "*fp32",
+        "in_ptr5": "*fp32",
+        "ks0": "i64",
+        "ks1": "i64",
+        "ks2": "i64",
+        "out_ptr2": "*bf16",
+        "r0_numel": "i32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "r0_": 1024,
+        "x": 8192
+      },
+      "source_sha256": "4e1efaf59d54e9ffe5d7f2473f76f9087f9b25321405672a84189bf9992d9b8b"
+    },
+    "0fca19cd0eedcae9c69e997643140b918d7afc6f5e7f7f1ebf90f84306ab65e2": {
+      "config": {
+        "kwargs": {},
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 2,
+        "num_warps": 4
+      },
+      "name": "triton_tem_fused_convolution_7",
+      "signature": {
+        "arg_W": "*fp32",
+        "arg_X": "*fp32",
+        "out_ptr0": "*fp32"
+      },
+      "size_hints": null,
+      "source_sha256": "8922c133db587dcdfa01ba84872a688f81c3447d4e53fb72f0d8d164bd0a7ddb"
+    },
+    "12710227ce11489e9730cd0cf683b6a50f1412f96b93fa9e424448fd467dabd7": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 8,
+          "waves_per_eu": 2
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 2,
+        "num_warps": 2
+      },
+      "name": "triton_poi_fused_convolution_relu_5",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*fp32",
+        "in_ptr0": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 65536
+      },
+      "source_sha256": "85b3fe72d1561c6a2d13c9e97dc41756537701d6cd52bd04bd4307a229d512c7"
+    },
+    "130f7035b4960052a7d5bf17ffb587e3b4f42875f2a397430c746c473bb38dfd": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 256,
+          "waves_per_eu": 2
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 2
+      },
+      "name": "triton_poi_fused_convolution_relu_19",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*fp32",
+        "in_ptr0": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 1048576
+      },
+      "source_sha256": "316466ed8ec2d369ade63fbdd562ee21e7f610073c59aef68e91379ea4f755a7"
+    },
+    "13935887987c0bb9c2d46f7f8e18a62278dcd948c26c30223d405800847ebca3": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 1024,
+          "waves_per_eu": 0
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 4
+      },
+      "name": "triton_poi_fused__to_copy__unsafe_index_add_arange_clamp_clone_convolution_mul_relu_sub_view_11",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*fp32",
+        "in_ptr0": "*fp32",
+        "in_ptr1": "*fp32",
+        "in_ptr2": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 262144
+      },
+      "source_sha256": "6c2c32370f200501239943ee4a55edc1db08f38b04289bd362469fbe5312bc33"
+    },
+    "17506162b50b756799e30a3013d70440a26d0f4e847375f726c627a6aaa039dd": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 4096
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 4
+      },
+      "name": "triton_poi_fused_clone_transpose_6",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_ptr0": "*bf16",
+        "out_ptr0": "*bf16",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 8388608
+      },
+      "source_sha256": "d69d0f8d9b230e710bf782e531440b698a3a5bd14528499f1e14bafcbffaf7c6"
+    },
+    "196e93eaaf092cbfd4032e50256f0f3433f3cb0b7136aae9886fd8953dea6952": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 1
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 1
+      },
+      "name": "triton_per_fused__to_copy_native_layer_norm_0",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_ptr0": "*fp32",
+        "in_ptr1": "*fp32",
+        "in_ptr2": "*fp32",
+        "out_ptr2": "*bf16",
+        "r0_numel": "i32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "r0_": 1024,
+        "x": 1024
+      },
+      "source_sha256": "a30b7638d3dc8787d6fe8962289459bc19087e5a246b20e2c48051ff3cd3b6a3"
+    },
+    "1b2a19b827711901aa6edefcdb64111fae8f7217b42d9308426503a2b12c4292": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 64,
+          "YBLOCK": 16,
+          "waves_per_eu": 4
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 2
+      },
+      "name": "triton_poi_fused__to_copy__unsafe_index_add_arange_clamp_clone_convolution_mul_relu_sub_view_9",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "YBLOCK": "constexpr",
+        "in_ptr0": "*fp32",
+        "in_ptr1": "*fp32",
+        "in_ptr2": "*fp32",
+        "out_ptr1": "*fp32",
+        "xnumel": "i32",
+        "ynumel": "i32"
+      },
+      "size_hints": {
+        "x": 1024,
+        "y": 2048
+      },
+      "source_sha256": "c116f5b7e908a8bce6377f597f7d80222b4518f9a631bd3c1fa06a0a6f385f43"
+    },
+    "1ba007029a6fc57bfbe91f939b645cec0646ebbbc09cb61cd593600f4a4c2856": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 16
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 1
+      },
+      "name": "triton_per_fused__to_copy_native_layer_norm_permute_unbind_view_1",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_ptr0": "*bf16",
+        "in_ptr1": "*fp32",
+        "in_ptr2": "*fp32",
+        "out_ptr2": "*fp32",
+        "r0_numel": "i32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "r0_": 64,
+        "x": 16384
+      },
+      "source_sha256": "82799157a4115ba811f9f08a83b9e4c8f130ab38a1cee1bec0310bac20e65560"
+    },
+    "1baeab209ae84027b800f425a56e7678636cc7bed276223c154dc13129d8f967": {
+      "config": {
+        "kwargs": {},
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 2,
+        "num_warps": 8
+      },
+      "name": "triton_tem_fused_add_clone_convolution_mul_permute_unsqueeze_view_39",
+      "signature": {
+        "arg_W": "*fp32",
+        "arg_X": "*fp32",
+        "out_ptr0": "*fp32"
+      },
+      "size_hints": null,
+      "source_sha256": "41155e8e7f4cae73bd277a6b3872eb37b117f38451df13733ccbb146379128b4"
+    },
+    "1c08bb52fb0940f5d36d44d9d47f408bad8ea5f4781a7bba298d0bd77c4dce62": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 8192,
+          "waves_per_eu": 2
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 4
+      },
+      "name": "triton_poi_fused_addmm_gelu_view_6",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*bf16",
+        "in_ptr0": "*bf16",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 4194304
+      },
+      "source_sha256": "d1b0798d3ad4c8dee68095f6366bc2ed8c48a98311fbcff682cfb488dfe50975"
+    },
+    "1c61e3a8cde1d10bed7a80bb9804b8a18764412774cffab066a134948ed2fc5f": {
+      "config": {
+        "kwargs": {
+          "R0_BLOCK": 256,
+          "XBLOCK": 2
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 2
+      },
+      "name": "triton_red_fused_convolution_native_layer_norm_permute_slice_view_0",
+      "signature": {
+        "R0_BLOCK": "constexpr",
+        "XBLOCK": "constexpr",
+        "in_ptr0": "*fp32",
+        "in_ptr1": "*fp32",
+        "in_ptr2": "*fp32",
+        "in_ptr3": "*fp32",
+        "in_ptr4": "*fp32",
+        "in_ptr5": "*fp32",
+        "out_ptr10": "*fp32",
+        "out_ptr11": "*fp32",
+        "out_ptr8": "*fp32",
+        "out_ptr9": "*fp32",
+        "r0_numel": "i32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "r0_": 2048,
+        "x": 8192
+      },
+      "source_sha256": "884e64e05dfdd0426094716761e9efc18b9f9669cbac4b5b5914ab852e628cc3"
+    },
+    "1d432b1e980e107d144f01e8c2b2e41cb59cd8aea7cf8210ad5cfe3483d94f02": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 8,
+          "YBLOCK": 16,
+          "waves_per_eu": 2
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 1
+      },
+      "name": "triton_poi_fused__to_copy__unsafe_index_add_arange_clamp_clone_convolution_mul_relu_sub_view_12",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "YBLOCK": "constexpr",
+        "in_ptr0": "*fp32",
+        "in_ptr1": "*fp32",
+        "in_ptr2": "*fp32",
+        "out_ptr1": "*fp32",
+        "xnumel": "i32",
+        "ynumel": "i32"
+      },
+      "size_hints": {
+        "x": 4096,
+        "y": 256
+      },
+      "source_sha256": "b1aa02a3b8120d00916a139416cfc917cf373c48d6f5b50d7d6990672b53d15e"
+    },
+    "21cfcd1d3c00e2430dc88b5b928392c1458b3de806a6e1087cdc60edc69d4f1e": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 8192,
+          "waves_per_eu": 4
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 2
+      },
+      "name": "triton_poi_fused_add_clone_convolution_mul_permute_relu_unsqueeze_view_40",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*fp32",
+        "in_ptr0": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 67108864
+      },
+      "source_sha256": "63e729b3df271bddedbf30ad9ad5feb2550fac9a6f8639ec4b7b00f1cf77088e"
+    },
+    "23f98bd26c9f44d37d6a27ca65bcb2b2b9748b9b0cc50b4de7a810bbe8203514": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 1
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 1
+      },
+      "name": "triton_per_fused__to_copy_native_layer_norm_0",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_ptr0": "*fp32",
+        "in_ptr1": "*fp32",
+        "in_ptr2": "*fp32",
+        "out_ptr2": "*bf16",
+        "r0_numel": "i32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "r0_": 1024,
+        "x": 8192
+      },
+      "source_sha256": "543fb5de23b598e21682e48aa6f99ed3ccf9fda91a9169f47e47b698b0ca538c"
+    },
+    "2c5c53bb2321101efb50773a5ccd44150f8ac91757a0b48b5c68050352ce85a8": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 4096
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 4
+      },
+      "name": "triton_poi_fused_add_addmm_mul_view_7",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_ptr0": "*fp32",
+        "in_ptr1": "*bf16",
+        "in_ptr2": "*bf16",
+        "in_ptr3": "*fp32",
+        "in_ptr4": "*bf16",
+        "in_ptr5": "*bf16",
+        "in_ptr6": "*fp32",
+        "out_ptr0": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 1048576
+      },
+      "source_sha256": "86ba285b4138c55697cae320ee48c7cf4cf3f4543644aec3deed49a81707d91e"
+    },
+    "2e2bee572d2a5178b0c4fa3949b0bb5518b4e5bb8b73c8e18a9efe2102e7fe2a": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 16,
+          "YBLOCK": 64
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 1
+      },
+      "name": "triton_poi_fused__to_copy__unsafe_index_add_arange_clamp_clone_convolution_mul_relu_sub_view_30",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "YBLOCK": "constexpr",
+        "in_ptr0": "*fp32",
+        "in_ptr1": "*fp32",
+        "in_ptr2": "*fp32",
+        "out_ptr1": "*fp32",
+        "xnumel": "i32",
+        "ynumel": "i32"
+      },
+      "size_hints": {
+        "x": 65536,
+        "y": 256
+      },
+      "source_sha256": "7749503b21a54388ed0092f11f2da31342b5f99bb5c729e1f57aacf65a9ac99a"
+    },
+    "30ca6da29a8de127c714bae20116b3710a3df63e285b601ff0b82bdc9e0650f8": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 128,
+          "waves_per_eu": 8
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 2
+      },
+      "name": "triton_poi_fused__to_copy_arange_cat_cos_div_expand_linspace_mul_permute_pow_reciprocal_select_sin_stack_unsqueeze_view_3",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*fp32",
+        "in_ptr0": "*fp64",
+        "in_ptr1": "*fp64",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 1048576
+      },
+      "source_sha256": "03816c6487e800836dbbcdf3bff1ead711de462249dfbfc7d79d5a62e4122805"
+    },
+    "3382122acb6cec48052a399e6ef99e9636c60d2ca4da85d5f8c3b816962a851d": {
+      "config": {
+        "kwargs": {},
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 2,
+        "num_warps": 4
+      },
+      "name": "triton_tem_fused_convolution_9",
+      "signature": {
+        "arg_W": "*fp32",
+        "arg_X": "*fp32",
+        "out_ptr0": "*fp32"
+      },
+      "size_hints": null,
+      "source_sha256": "2ea1f6a06e93dda12803c0753e88d448c26ed801a21e9f1943fc09b1dc3d61a7"
+    },
+    "3448f388639e616a09680d9612dac6ded474404123cf5c52703abcd66566699a": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 4096,
+          "waves_per_eu": 1
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 2,
+        "num_warps": 8
+      },
+      "name": "triton_poi_fused_add_clone_convolution_exp_permute_relu_select_37",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_ptr0": "*fp32",
+        "out_ptr0": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 262144
+      },
+      "source_sha256": "96f2d8907cf89276adb79a55559e53daafeee770b317a8e3062d04d72d3dcde8"
+    },
+    "34cf4f4373b0e1ca1999913401dd843f4efc552268861b4f839b89e1b97d4336": {
+      "config": {
+        "kwargs": {},
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 2,
+        "num_warps": 8
+      },
+      "name": "triton_tem_fused_add_convolution_mul_native_layer_norm_permute_slice_unsqueeze_view_20",
+      "signature": {
+        "arg_W": "*fp32",
+        "arg_X": "*fp32",
+        "out_ptr0": "*fp32"
+      },
+      "size_hints": null,
+      "source_sha256": "deab55ab4c01f461af06f3400c1daf756a3745c2a22b1725cc9efa18faa1034b"
+    },
+    "3590d26929a5787f9b7e107e49cd5066ae377f4799e756d287f6c7a696ab402a": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 16,
+          "YBLOCK": 64,
+          "waves_per_eu": 4
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 2
+      },
+      "name": "triton_poi_fused__to_copy__unsafe_index_add_arange_clamp_clone_convolution_mul_relu_sub_view_25",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "YBLOCK": "constexpr",
+        "in_ptr0": "*fp32",
+        "in_ptr1": "*fp32",
+        "in_ptr2": "*fp32",
+        "out_ptr1": "*fp32",
+        "xnumel": "i32",
+        "ynumel": "i32"
+      },
+      "size_hints": {
+        "x": 16384,
+        "y": 2048
+      },
+      "source_sha256": "943bec19eb7fb6510cc75fe6a196af13248e88f0671874466ee59e51be80ba81"
+    },
+    "37c5d4a4515a5c38519726f5140c5ed0ea0b653f43b1ec656ece35ff7910aafe": {
+      "config": {
+        "kwargs": {},
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 2,
+        "num_warps": 4
+      },
+      "name": "triton_tem_fused_convolution_native_layer_norm_permute_slice_view_14",
+      "signature": {
+        "arg_A": "*fp32",
+        "arg_B": "*fp32",
+        "in_ptr0": "*fp32",
+        "out_ptr0": "*fp32"
+      },
+      "size_hints": null,
+      "source_sha256": "fbb8801592b7842ea238916b083b74e96f495a7e47fae7733bc1c032ca8be69e"
+    },
+    "38632543cc9a0778f6fd9a2c63276b92f9b72530ad76d9a70d3111adc2eaf1ac": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 8192
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 1
+      },
+      "name": "triton_poi_fused_convolution_relu_31",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*fp32",
+        "in_ptr0": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 33554432
+      },
+      "source_sha256": "89a70bc20b2ec14db605d4b69a1a56d6c385fdba63005363faf16e79a2283c1c"
+    },
+    "39ac327a0bab4e17c5badb3b42406d827970a28d4f5fea037f1f08d741ae451b": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 32,
+          "YBLOCK": 32,
+          "waves_per_eu": 4
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 4
+      },
+      "name": "triton_poi_fused__to_copy__unsafe_index_add_arange_clamp_clone_convolution_mul_relu_sub_view_32",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "YBLOCK": "constexpr",
+        "in_ptr0": "*fp32",
+        "in_ptr1": "*fp32",
+        "in_ptr2": "*fp32",
+        "out_ptr0": "*fp32",
+        "xnumel": "i32",
+        "ynumel": "i32"
+      },
+      "size_hints": {
+        "x": 128,
+        "y": 262144
+      },
+      "source_sha256": "be85aa5e8a703c157ce529d68a30b99522727dbb21f6c77892338fb637ed0d12"
+    },
+    "4071491f47a5df1cd0410e41e8c47174826a9b7ffd5ebcee3444c909e44b0ea0": {
+      "config": {
+        "kwargs": {},
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 2,
+        "num_warps": 8
+      },
+      "name": "triton_tem_fused_add_clone_convolution_33",
+      "signature": {
+        "arg_W": "*fp32",
+        "arg_X": "*fp32",
+        "out_ptr0": "*fp32"
+      },
+      "size_hints": null,
+      "source_sha256": "dc4772a0e28482893be12f39b1ecfd9a24e0a3dce7e575dbda40a83a597f3b91"
+    },
+    "429c0bc5aa77f85428c642d88bfbfe325c004a6f2477c9e1a3daec8e571f5dfb": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 8192,
+          "waves_per_eu": 1
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 1
+      },
+      "name": "triton_poi_fused_add_convolution_mul_native_layer_norm_permute_slice_unsqueeze_view_4",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*fp32",
+        "in_out_ptr1": "*fp32",
+        "in_ptr0": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 8388608
+      },
+      "source_sha256": "3be70a85d8f567f7b6a4245c8cb066a90f3368a2168487110b7fcecf5310df0a"
+    },
+    "446ff5cad3d0c297ddb4e412ad60d74ee834e92f9e6f140a7af9196a12b74555": {
+      "config": {
+        "kwargs": {
+          "R0_BLOCK": 2048,
+          "XBLOCK": 2
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 8
+      },
+      "name": "triton_red_fused_amax_3",
+      "signature": {
+        "R0_BLOCK": "constexpr",
+        "XBLOCK": "constexpr",
+        "in_ptr0": "*i64",
+        "out_ptr0": "*i64",
+        "out_ptr1": "*i64",
+        "r0_numel": "i32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "r0_": 2048,
+        "x": 8
+      },
+      "source_sha256": "58043e00cc809a5400169a4787bc89e318272d7aeedbf754fa24dc6783f4a71c"
+    },
+    "48897c59b3bd788a01cc7ede1ef952afc5717ae8db9f55a1442111f0d47f4e3a": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 512,
+          "waves_per_eu": 2
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 2,
+        "num_warps": 4
+      },
+      "name": "triton_poi_fused_add_convolution_native_layer_norm_permute_slice_view_24",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*fp32",
+        "in_ptr0": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 262144
+      },
+      "source_sha256": "45bc98d2541296d3aa654267b235950a21afe0d8865fbf896c862f97a0c9d7ec"
+    },
+    "49fdff21c61732ead8219a736172afbbda483431794b81bd28ad29ac5e60232c": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 8192,
+          "waves_per_eu": 8
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 2,
+        "num_warps": 4
+      },
+      "name": "triton_poi_fused_add_convolution_native_layer_norm_permute_slice_view_25",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*fp32",
+        "in_ptr0": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 4194304
+      },
+      "source_sha256": "ba60304a00067ad50c9b9e25cb8b24e6396f0831b27fa820971f9dc4936855b3"
+    },
+    "4cdc18cd05db095f39746f506a11af6294c1fab69402035cac3f19b92aab1fe8": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 8192,
+          "waves_per_eu": 2
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 2
+      },
+      "name": "triton_poi_fused__to_copy__unsafe_index_add_arange_clamp_clone_convolution_mul_relu_sub_view_24",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*fp32",
+        "in_ptr0": "*fp32",
+        "in_ptr1": "*fp32",
+        "in_ptr2": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 8388608
+      },
+      "source_sha256": "d8bc7e1696806f583d0ea3757ae199de5b21f1261aa58bb9b50148848438a710"
+    },
+    "4dcbcf5f50a4bb016fd8f6a8e73ca9f1f9b90f8f745223ed400082e70fd1f532": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 2048,
+          "waves_per_eu": 8
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 8
+      },
+      "name": "triton_poi_fused_add_clone_convolution_exp_permute_relu_slice_36",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_ptr0": "*fp32",
+        "out_ptr0": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 262144
+      },
+      "source_sha256": "17fafc3c2b48f3bfb70789d86d7590968b64b75fd2de9012dcd6842cd03978a1"
+    },
+    "4de76839c2aef3a917a766629ab8fa65aeeccbbca19ff3a47c5a949191466ac0": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 2048,
+          "waves_per_eu": 8
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 2
+      },
+      "name": "triton_poi_fused_convolution_relu_23",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*fp32",
+        "in_ptr0": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 8388608
+      },
+      "source_sha256": "fac4c5927c3217a81ec8a46c10bd6e72d1bbeb1ad7a9f1e70edf6a0bdf5b1769"
+    },
+    "50d84fee9d00efbd0fcc2ed290180e083f9ccf30415b19fe4d8ccfba89b1dd11": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 4096
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 4
+      },
+      "name": "triton_poi_fused__to_copy_view_2",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_ptr0": "*fp64",
+        "out_ptr0": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 8388608
+      },
+      "source_sha256": "7b212e1c998488a7ac689d6dc01e2f25a7c092d787e850f66883a437affc7652"
+    },
+    "5174a98bcbbd178869cd28f60e5e4f3f9b56d6b4ef4fc60ae49b2b62c6f42c68": {
+      "config": {
+        "kwargs": {},
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 2,
+        "num_warps": 4
+      },
+      "name": "triton_tem_fused_convolution_18",
+      "signature": {
+        "arg_W": "*fp32",
+        "arg_X": "*fp32",
+        "out_ptr0": "*fp32"
+      },
+      "size_hints": null,
+      "source_sha256": "58c47b120a796855e01a6313b81b257cd8df868a1e54a5b22c78897c8cc20daa"
+    },
+    "51e32121f707250e61a9905216450a7374634d493a232dd467040bdd1afc8135": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 2048,
+          "waves_per_eu": 1
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 2,
+        "num_warps": 8
+      },
+      "name": "triton_poi_fused_addmm_gelu_view_2",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*bf16",
+        "in_ptr0": "*bf16",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 33554432
+      },
+      "source_sha256": "129b0bd55f207fd67d66b82e857111138ad296f0a6218e6e884180e2eff216a9"
+    },
+    "521e82b174d73aefbb35194a3cef5d28d949db0ad20bebbf66d75a2a0c1e3616": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 2048,
+          "waves_per_eu": 1
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 2,
+        "num_warps": 16
+      },
+      "name": "triton_poi_fused__to_copy__unsafe_index_add_arange_clamp_clone_convolution_mul_relu_sub_view_20",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*fp32",
+        "in_ptr0": "*fp32",
+        "in_ptr1": "*fp32",
+        "in_ptr2": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 1048576
+      },
+      "source_sha256": "2fc91d47de8f8ac7dc783fab14be7fc1ac2e355009a32f63b3bb537cd83907dd"
+    },
+    "529a4c5d949b66454dbc198fb33abfaf16aff31a877423083aeae3e25699f48f": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 1024
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 4
+      },
+      "name": "triton_poi_fused__scaled_dot_product_flash_attention__to_copy_add_cat_mul_neg_slice_split_transpose_unbind_view_2",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_ptr0": "*bf16",
+        "in_ptr1": "*fp32",
+        "in_ptr2": "*fp32",
+        "out_ptr1": "*bf16",
+        "out_ptr3": "*bf16",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 8388608
+      },
+      "source_sha256": "70f491ff0611b42a5db29c4d2f44d08e5c1f7784bcb9c084850f17b72f37a75e"
+    },
+    "550b446caf2cca084aa3e994f7a82bf9307876683853972f88a9ab43d081191b": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 2048,
+          "waves_per_eu": 8
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 2,
+        "num_warps": 2
+      },
+      "name": "triton_poi_fused__to_copy__unsafe_index_add_arange_clamp_clone_convolution_mul_relu_sub_view_29",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*fp32",
+        "in_ptr0": "*fp32",
+        "in_ptr1": "*fp32",
+        "in_ptr2": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 4194304
+      },
+      "source_sha256": "b6571245b0e88a83f470a00074bb15357e6dce410567171aea17790a861eb751"
+    },
+    "5a2aec32a2688fb456386fe89bb76537efb8ebffcd1b2eeaa8eee1b13ccbc599": {
+      "config": {
+        "kwargs": {},
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 2,
+        "num_warps": 8
+      },
+      "name": "triton_tem_fused_convolution_22",
+      "signature": {
+        "arg_W": "*fp32",
+        "arg_X": "*fp32",
+        "out_ptr0": "*fp32"
+      },
+      "size_hints": null,
+      "source_sha256": "8192acbfb02e83600beefc08269a5d7bc8dd31c6f92338d1544a1720b7b75d2e"
+    },
+    "5b58f5fe20e98a18864e6bcab32ba9618e99eadf42ebbbb67029f4a612c1d706": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 16,
+          "YBLOCK": 64,
+          "waves_per_eu": 4
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 2
+      },
+      "name": "triton_poi_fused__to_copy__unsafe_index_add_arange_clamp_clone_convolution_mul_relu_sub_view_16",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "YBLOCK": "constexpr",
+        "in_ptr0": "*fp32",
+        "in_ptr1": "*fp32",
+        "in_ptr2": "*fp32",
+        "out_ptr1": "*fp32",
+        "xnumel": "i32",
+        "ynumel": "i32"
+      },
+      "size_hints": {
+        "x": 4096,
+        "y": 2048
+      },
+      "source_sha256": "abc392ac755d0c5663f91d045c892d88ac586b64609eeda263500591d3d3f5ad"
+    },
+    "5ff9a61ba1e65fbfb5bddeb7daf30412ad6ee15a76af09a12b9bb13e1221cb3e": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 1
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 1
+      },
+      "name": "triton_per_fused__to_copy_add_addmm_mul_native_layer_norm_view_7",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_ptr0": "*fp32",
+        "in_ptr1": "*bf16",
+        "in_ptr2": "*bf16",
+        "in_ptr3": "*fp32",
+        "in_ptr4": "*fp32",
+        "in_ptr5": "*fp32",
+        "out_ptr2": "*bf16",
+        "r0_numel": "i32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "r0_": 1024,
+        "x": 8192
+      },
+      "source_sha256": "52fcad90b7ed20c680b965b95fc4d3e2beed1999097262732aafaea163aa9b89"
+    },
+    "6009244b1dd8258c676865d73a4f5d21b0ad255b15267b7b3f7e9c9d75d1d717": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 1
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 1
+      },
+      "name": "triton_per_fused__to_copy_add_addmm_mul_native_layer_norm_view_7",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*fp32",
+        "in_ptr0": "*bf16",
+        "in_ptr1": "*bf16",
+        "in_ptr2": "*fp32",
+        "in_ptr3": "*bf16",
+        "in_ptr4": "*bf16",
+        "in_ptr5": "*fp32",
+        "in_ptr6": "*fp32",
+        "in_ptr7": "*fp32",
+        "out_ptr2": "*bf16",
+        "r0_numel": "i32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "r0_": 1024,
+        "x": 1024
+      },
+      "source_sha256": "8891a6597fdbf2572ad063694f201e2a00310bd681cfc031a2de454e68fbb407"
+    },
+    "603a187454068a221fa8d5d45a424f6860aff2f4abffe4b4e72b11622b873a5f": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 512,
+          "waves_per_eu": 8
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 8
+      },
+      "name": "triton_poi_fused_relu_3",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 65536
+      },
+      "source_sha256": "bb6fae8ec399acd4075de493690abadf62a0fa058e47bf3c810a165eb4ff07bb"
+    },
+    "610e6e390412f35295f29d6199c7d620dbb58bd37de0d4d0d315ff8460c97375": {
+      "config": {
+        "kwargs": {},
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 2,
+        "num_warps": 8
+      },
+      "name": "triton_tem_fused__to_copy__unsafe_index_add_arange_clamp_clone_convolution_mul_relu_sub_view_34",
+      "signature": {
+        "arg_W": "*fp32",
+        "arg_X": "*fp32",
+        "out_ptr0": "*fp32"
+      },
+      "size_hints": null,
+      "source_sha256": "9040edbbc8cf37674c010295de5fad8b8c68e5a2a041107d904c57ee1a721da5"
+    },
+    "6276ff31b96467950d3bd6f6c336fb2e3d1c61792ba6b3c4ed57d040806ffea3": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 4096,
+          "waves_per_eu": 8
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 8
+      },
+      "name": "triton_poi_fused_add_clone_convolution_relu_34",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*fp32",
+        "in_ptr0": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 8388608
+      },
+      "source_sha256": "96e10e5de4c8eba1accb056fc9a0017025fba7c1eb0d0241d04f6d1b6b93c7e5"
+    },
+    "6c9eddc34e1527dd88f00d48b2db26a78a02ff5247b8020d4230b271f0d1c8a8": {
+      "config": {
+        "kwargs": {},
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 2,
+        "num_warps": 4
+      },
+      "name": "triton_tem_fused_add_convolution_native_layer_norm_permute_slice_view_26",
+      "signature": {
+        "arg_W": "*fp32",
+        "arg_X": "*fp32",
+        "out_ptr0": "*fp32"
+      },
+      "size_hints": null,
+      "source_sha256": "a68cdaa7ae00bbf9b3745c22e0cb5cc16c3c0607e4b2514aca15eb2fa76668f1"
+    },
+    "6d0a75a8d8de37031cf753ffcd5b39ffd17c79aaff5a66be2bc4a419c8db6c2d": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 16
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 1
+      },
+      "name": "triton_per_fused__to_copy_native_layer_norm_permute_unbind_view_3",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_ptr0": "*bf16",
+        "in_ptr1": "*fp32",
+        "in_ptr2": "*fp32",
+        "out_ptr2": "*fp64",
+        "r0_numel": "i32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "r0_": 64,
+        "x": 16384
+      },
+      "source_sha256": "106fe97654ad4c042ceef1e86735c265278dcff89ac22b6ba346d70ad64ee5ad"
+    },
+    "72d6e43131492a53633a5c0d3171c23ad4c5811f08b3c1c52904f758249a91a4": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 16,
+          "waves_per_eu": 2
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 1
+      },
+      "name": "triton_poi_fused_arange_div_expand_linspace_mul_permute_pow_reciprocal_select_stack_unsqueeze_view_1",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "out_ptr0": "*fp64",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 1024
+      },
+      "source_sha256": "91a762a70abcd029a71d20bcdcaa1082c179ce717ba7b4b8538870f4d2c2c7f3"
+    },
+    "73a25375486b9903f69fa896eefb1b5bee150af40d5b8baf69774d46bda0f180": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 1024
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 4
+      },
+      "name": "triton_poi_fused__to_copy_add_mul_native_layer_norm_permute_stack_sub_unbind_view_2",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_ptr0": "*fp64",
+        "in_ptr1": "*fp64",
+        "ks0": "i64",
+        "out_ptr0": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 1048576
+      },
+      "source_sha256": "eddb66899a7a371762581a1dcc36bd7c2ee39886f52c8d50e70ec364c0dd586e"
+    },
+    "75517387d10bf77708a13396d582004f0bb83357fdfc420923c4233c212c159a": {
+      "config": {
+        "kwargs": {},
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 2,
+        "num_warps": 4
+      },
+      "name": "triton_tem_fused_add_convolution_mul_native_layer_norm_permute_slice_unsqueeze_view_11",
+      "signature": {
+        "arg_W": "*fp32",
+        "arg_X": "*fp32",
+        "out_ptr0": "*fp32"
+      },
+      "size_hints": null,
+      "source_sha256": "f21f2fca9d0fefaa0a806d07543691be33b16ccc2e29e78b2879df2cbc0fd2da"
+    },
+    "764ee1569a6fcbe7f047c132df88aa4d8a0d7ced688ce89827f6544c1c3820be": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 1
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 1
+      },
+      "name": "triton_per_fused__to_copy_add_addmm_mul_native_layer_norm_view_6",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_ptr0": "*fp32",
+        "in_ptr1": "*bf16",
+        "in_ptr2": "*bf16",
+        "in_ptr3": "*fp32",
+        "in_ptr4": "*bf16",
+        "in_ptr5": "*bf16",
+        "in_ptr6": "*fp32",
+        "in_ptr7": "*fp32",
+        "in_ptr8": "*fp32",
+        "out_ptr0": "*fp32",
+        "out_ptr3": "*bf16",
+        "r0_numel": "i32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "r0_": 1024,
+        "x": 8192
+      },
+      "source_sha256": "ba41100657388ceaf7e37aaa3c8102f50123665cda4ad45636c7575843077e6e"
+    },
+    "780b2af796fdefce6a2b2c95021907999a85e3b2b984b5e44e74403a2d34d280": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 256,
+          "waves_per_eu": 8
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 4
+      },
+      "name": "triton_poi_fused__to_copy_arange_cat_cos_div_expand_linspace_mul_permute_pow_reciprocal_select_sin_stack_unsqueeze_view_17",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*fp32",
+        "in_ptr0": "*fp64",
+        "in_ptr1": "*fp64",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 524288
+      },
+      "source_sha256": "09d680d5b74ec62d0b32e9d112bc9e72525292eb641c4516108dee598948ca7f"
+    },
+    "78b72f54cd5bf9737c7e95229d0d6398ef4fd52ccab0a88ff202f21120e1a6b5": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 2048,
+          "waves_per_eu": 2
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 8
+      },
+      "name": "triton_poi_fused_add_convolution_native_layer_norm_permute_slice_view_1",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*fp32",
+        "in_out_ptr1": "*fp32",
+        "in_ptr0": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 1048576
+      },
+      "source_sha256": "a836883fa3233aae41f693c2a630db1c7aba8a121c4a42b7cdd22a6ab885df6c"
+    },
+    "78c6e46eccedbacffa0d101c9e03e6c876ea79ea536fb0247bd0dce2bcdd077c": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 1
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 1
+      },
+      "name": "triton_per_fused__to_copy_add_addmm_mul_native_layer_norm_view_7",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*fp32",
+        "in_ptr0": "*bf16",
+        "in_ptr1": "*bf16",
+        "in_ptr2": "*fp32",
+        "in_ptr3": "*bf16",
+        "in_ptr4": "*bf16",
+        "in_ptr5": "*fp32",
+        "in_ptr6": "*fp32",
+        "in_ptr7": "*fp32",
+        "out_ptr2": "*bf16",
+        "r0_numel": "i32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "r0_": 1024,
+        "x": 8192
+      },
+      "source_sha256": "899f60fc8cf81e777ed4ff2e419bc56d5763eb7a6a80eec1db06aa6ead42e86c"
+    },
+    "803dd24373d8f97f7a63959579a6c3735529fcafa8c23fb3f99092e9c76abca6": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 32
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 4
+      },
+      "name": "triton_per_fused__to_copy_native_layer_norm_permute_unbind_view_2",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_ptr0": "*bf16",
+        "in_ptr1": "*fp32",
+        "in_ptr2": "*fp32",
+        "out_ptr2": "*fp32",
+        "r0_numel": "i32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "r0_": 64,
+        "x": 131072
+      },
+      "source_sha256": "925d10e922d0d48ab7aac06857bde4d614c85e8a530a690fc4d33d46f0264530"
+    },
+    "8092726318999ff1ae3c41cb035020ceade27646fde22186b5d330b9d4f1469b": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 2048,
+          "waves_per_eu": 1
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 2,
+        "num_warps": 8
+      },
+      "name": "triton_poi_fused_clone_transpose_3",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_ptr0": "*bf16",
+        "out_ptr0": "*bf16",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 8388608
+      },
+      "source_sha256": "84fcead31eae802b8dd1cfb33abaa3a7f623aace63aeb0e7e2cc3c23a38f2358"
+    },
+    "82dea57f9469d2406bdf647ef62b44364aa213a71d670bd993d82ea30b7488b1": {
+      "config": {
+        "kwargs": {
+          "R0_BLOCK": 2048,
+          "XBLOCK": 1,
+          "waves_per_eu": 1
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 1
+      },
+      "name": "triton_red_fused_convolution_native_layer_norm_permute_slice_view_0",
+      "signature": {
+        "R0_BLOCK": "constexpr",
+        "XBLOCK": "constexpr",
+        "in_ptr0": "*fp32",
+        "in_ptr1": "*fp32",
+        "in_ptr2": "*fp32",
+        "in_ptr3": "*fp32",
+        "in_ptr4": "*fp32",
+        "in_ptr5": "*fp32",
+        "out_ptr10": "*fp32",
+        "out_ptr11": "*fp32",
+        "out_ptr8": "*fp32",
+        "out_ptr9": "*fp32",
+        "r0_numel": "i32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "r0_": 2048,
+        "x": 1024
+      },
+      "source_sha256": "a89bb2cf1dc39ab2af4aad5fa17a68d32987352e5d6dedb0d5954acbf09db512"
+    },
+    "83cf3c1a457a93342b2c0d572fc509d5978c6764d3882e76135b827b91f79e53": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 4096
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 4
+      },
+      "name": "triton_poi_fused_add_addmm_mul_view_9",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_ptr0": "*fp32",
+        "in_ptr1": "*bf16",
+        "in_ptr2": "*bf16",
+        "in_ptr3": "*fp32",
+        "in_ptr4": "*bf16",
+        "in_ptr5": "*bf16",
+        "in_ptr6": "*fp32",
+        "out_ptr0": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 8388608
+      },
+      "source_sha256": "f71198e88941b0537159dc41d5cf72fe1845f7731defe806bdd315d6f45909f5"
+    },
+    "84c686952d2ea1d80242124db8129848297d2f7d711edb185a557911fb0b7f85": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 1
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 1
+      },
+      "name": "triton_per_fused__to_copy_native_layer_norm_view_0",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_ptr0": "*fp32",
+        "in_ptr1": "*fp32",
+        "in_ptr2": "*fp32",
+        "out_ptr2": "*bf16",
+        "r0_numel": "i32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "r0_": 1024,
+        "x": 1024
+      },
+      "source_sha256": "a073acba8d7764afc241e3a38275c0210202317ce8ac7a4e3eebbc0002c20fae"
+    },
+    "8a7b146b5ac4f24d2ef4036da66805a424cc6abc83bfc454d734fddf58fbe34a": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 4096,
+          "waves_per_eu": 8
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 16
+      },
+      "name": "triton_poi_fused_relu_21",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 8388608
+      },
+      "source_sha256": "6d90d236cd9a2bce7afd0bf736c18bc4c8e1b7d2635aee99daf19b08cbf0e4f9"
+    },
+    "8aa81c9f6bf1a770f58cba7c2ee59d304d2e285e14e00b9bf05307f5cade529b": {
+      "config": {
+        "kwargs": {},
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 2,
+        "num_warps": 8
+      },
+      "name": "triton_tem_fused__to_copy__unsafe_index_add_arange_clamp_clone_convolution_mul_relu_sub_view_31",
+      "signature": {
+        "arg_W": "*fp32",
+        "arg_X": "*fp32",
+        "out_ptr0": "*fp32"
+      },
+      "size_hints": null,
+      "source_sha256": "009fce990a954ee28fabbddbea8a8f692257ff5b9b5314cad063b196dfc2e284"
+    },
+    "8bc8440afcea6cafb4827b9a98cde18bc7e4310248333412a11d3f410486acf6": {
+      "config": {
+        "kwargs": {},
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 2,
+        "num_warps": 4
+      },
+      "name": "triton_tem_fused_convolution_4",
+      "signature": {
+        "arg_W": "*fp32",
+        "arg_X": "*fp32",
+        "out_ptr0": "*fp32"
+      },
+      "size_hints": null,
+      "source_sha256": "52cba76f037a9dcf82d565e28cfc46db3674fe5567ee3524fa4e97ca5b04f6f0"
+    },
+    "942c7f9ccc9dd1a819616cc6c3f4cefcda8993e7c8e871287ba90cd3d2be6f62": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 1
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 1
+      },
+      "name": "triton_per_fused__to_copy_add_addmm_mul_native_layer_norm_view_4",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_ptr0": "*fp32",
+        "in_ptr1": "*bf16",
+        "in_ptr2": "*bf16",
+        "in_ptr3": "*fp32",
+        "in_ptr4": "*fp32",
+        "in_ptr5": "*fp32",
+        "out_ptr2": "*bf16",
+        "r0_numel": "i32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "r0_": 1024,
+        "x": 8192
+      },
+      "source_sha256": "2b2d1765ef9574540da07bfbb01cb42cab8dc20af82824d7678a032863d39a71"
+    },
+    "94f11e22b46a5e974620098d7a216d8b894436f3f8b64a736218b31d9d9e8dd7": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 1
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 1
+      },
+      "name": "triton_per_fused__to_copy_add_addmm_mul_native_layer_norm_view_6",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_ptr0": "*fp32",
+        "in_ptr1": "*bf16",
+        "in_ptr2": "*bf16",
+        "in_ptr3": "*fp32",
+        "in_ptr4": "*bf16",
+        "in_ptr5": "*bf16",
+        "in_ptr6": "*fp32",
+        "in_ptr7": "*fp32",
+        "in_ptr8": "*fp32",
+        "out_ptr0": "*fp32",
+        "out_ptr3": "*bf16",
+        "r0_numel": "i32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "r0_": 1024,
+        "x": 1024
+      },
+      "source_sha256": "e0e63aa90ce1859ad06a6eeaf4bed8954c6d8506088f24d76998edfa05b9fbe9"
+    },
+    "9b4685cb52a12e416f6ef060f0d0c1ec842af79f289f61c9d53ddb3ef59d4020": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 8192,
+          "waves_per_eu": 2
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 8
+      },
+      "name": "triton_poi_fused_convolution_relu_14",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*fp32",
+        "in_ptr0": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 2097152
+      },
+      "source_sha256": "5f162c33368fda45c76a0077ad076de0c05b8b25f1da11fd26ee72608e535206"
+    },
+    "9b55334002c2d5e5b17a29fed197def39e5f99a1d4f3faf49c8337e5648fbc6a": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 8192,
+          "waves_per_eu": 4
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 8
+      },
+      "name": "triton_poi_fused_add_convolution_mul_native_layer_norm_permute_slice_unsqueeze_view_18",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*fp32",
+        "in_ptr0": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 4194304
+      },
+      "source_sha256": "44bf1c51cd4fbacbbf4a0bf7fa09627deb950969eb149c573971226a3ad12cb8"
+    },
+    "a22a4e3e2d8f28da41f68d787c337e40a8d765e242affa60b36e4ece9754fcb5": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 4096
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 4
+      },
+      "name": "triton_poi_fused_addmm_gelu_view_5",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*bf16",
+        "in_ptr0": "*bf16",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 4194304
+      },
+      "source_sha256": "2f0eb79ccdffc1f4039064f9f7b90e1576bada62561dce7a8cf2318f4bdd4b75"
+    },
+    "a49903ed5bbe13b6c21507d7d1588b5ebe309a16bde72cca90506206b252dec3": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 8192,
+          "waves_per_eu": 8
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 8
+      },
+      "name": "triton_poi_fused_convolution_relu_28",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*fp32",
+        "in_ptr0": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 4194304
+      },
+      "source_sha256": "409de53e0433cf9bda8ce9aa94ee60b8175d40fe99c5c810184fd51c2db6d6d0"
+    },
+    "a49bdd1092b545370f44981970d8a635cadcf24b59394278ed04b52cea9587cc": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 16
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 4
+      },
+      "name": "triton_per_fused__to_copy_native_layer_norm_permute_unbind_view_view_as_complex_3",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_ptr0": "*bf16",
+        "in_ptr1": "*fp32",
+        "in_ptr2": "*fp32",
+        "out_ptr2": "*fp64",
+        "r0_numel": "i32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "r0_": 64,
+        "x": 131072
+      },
+      "source_sha256": "6b5091a13c1791423581f0cc445e9594d86dafcd8a5912e418212bf82126c3b8"
+    },
+    "a5baa47237d7207a0ab3bfe85088e22a1023973385a14729d726451ec09f5072": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 16,
+          "YBLOCK": 64,
+          "waves_per_eu": 4
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 2
+      },
+      "name": "triton_poi_fused__to_copy__unsafe_index_add_arange_clamp_clone_convolution_mul_relu_sub_view_6",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "YBLOCK": "constexpr",
+        "in_ptr0": "*fp32",
+        "in_ptr1": "*fp32",
+        "in_ptr2": "*fp32",
+        "out_ptr1": "*fp32",
+        "xnumel": "i32",
+        "ynumel": "i32"
+      },
+      "size_hints": {
+        "x": 1024,
+        "y": 256
+      },
+      "source_sha256": "b4379446eea569098ee24b0126d3ff5e4e333e9782af5e11a2f8d6ba2a7b0390"
+    },
+    "a64bd181f97ef9c83cca8726b6f33b4cf2e49b712d079a9b1355de496fbe601e": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 1
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 1
+      },
+      "name": "triton_per_fused__to_copy_add_addmm_mul_native_layer_norm_view_5",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_ptr0": "*fp32",
+        "in_ptr1": "*bf16",
+        "in_ptr2": "*bf16",
+        "in_ptr3": "*fp32",
+        "in_ptr4": "*fp32",
+        "in_ptr5": "*fp32",
+        "out_ptr2": "*bf16",
+        "r0_numel": "i32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "r0_": 1024,
+        "x": 1024
+      },
+      "source_sha256": "7119b3d8676edfa4db28a996a14b493d724350036327a2c899992caf520d5d82"
+    },
+    "a64d7cd7710dda7b68500a61b34c4d163565c517c44c20314cfe4d99aac2f3e9": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 512,
+          "waves_per_eu": 4
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 4
+      },
+      "name": "triton_poi_fused_add_clone_convolution_exp_mul_permute_relu_slice_unsqueeze_view_42",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_ptr0": "*fp32",
+        "out_ptr0": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 2097152
+      },
+      "source_sha256": "b86f1452aadb2c549f1c570c809a697c7f73e13e17d0138ae3171bc08499b6dd"
+    },
+    "a7163e847317f87ab6172d46d9c30485f0b31bead76b0ee5fd267130b60eb0a8": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 16,
+          "YBLOCK": 256,
+          "waves_per_eu": 4
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 8
+      },
+      "name": "triton_poi_fused__to_copy__unsafe_index_add_arange_clamp_clone_convolution_mul_relu_sub_view_33",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "YBLOCK": "constexpr",
+        "in_ptr0": "*fp32",
+        "in_ptr1": "*fp32",
+        "in_ptr2": "*fp32",
+        "out_ptr1": "*fp32",
+        "xnumel": "i32",
+        "ynumel": "i32"
+      },
+      "size_hints": {
+        "x": 65536,
+        "y": 2048
+      },
+      "source_sha256": "98f571a209196eee66136bd22da4b8136dc1152c51d82267de0ebed3612e15e2"
+    },
+    "a7eedaad95599a3d5e00e92185761d659767992bde5bcc7beaa820e5e7c79f27": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 8192,
+          "waves_per_eu": 4
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 2,
+        "num_warps": 1
+      },
+      "name": "triton_poi_fused_add_convolution_mul_native_layer_norm_permute_slice_unsqueeze_view_28",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*fp32",
+        "in_ptr0": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 33554432
+      },
+      "source_sha256": "c4f85062a0c5b5ade93484a1229a77039d7351e8521af3a9c3bdc1e37621482b"
+    },
+    "a98cbc1652672ed8d83752a467f1216406d836dbc0db5b7f8742ab3e857062fa": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 1
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 1
+      },
+      "name": "triton_per_fused__to_copy__unsafe_view_cat_clone_native_layer_norm_slice_0",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_ptr0": "*fp32",
+        "in_ptr1": "*fp32",
+        "in_ptr2": "*fp32",
+        "out_ptr0": "*fp32",
+        "out_ptr3": "*bf16",
+        "r0_numel": "i32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "r0_": 1024,
+        "x": 8192
+      },
+      "source_sha256": "c0c98417136591c46d0b6b6d55f6682bc34b3ae279f1a5698975785797cfbc10"
+    },
+    "a9a1cbed6da500fa6fd6aa319c1ba01f9809a10b73baf6c5be79b23261081de9": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 4096,
+          "waves_per_eu": 2
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 8
+      },
+      "name": "triton_poi_fused_relu_30",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 33554432
+      },
+      "source_sha256": "0e2f6d95cfe1dba2b96b70b4cd9fbb7aa632cc94f065242dd836c62d35bc77e6"
+    },
+    "aab2e8f6c0e776cb1eb2a89cd4fbde285d1084957601eb64fe94e98cfc205ca9": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 512
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 4
+      },
+      "name": "triton_poi_fused_add_addmm_mul_view_2",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_ptr0": "*fp32",
+        "in_ptr1": "*bf16",
+        "in_ptr2": "*bf16",
+        "in_ptr3": "*fp32",
+        "in_ptr4": "*bf16",
+        "in_ptr5": "*bf16",
+        "in_ptr6": "*fp32",
+        "ks0": "i64",
+        "out_ptr0": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 1048576
+      },
+      "source_sha256": "620e1c0223c424427ca3da1b23f755658665ae713314387c3d076894f89b17be"
+    },
+    "aad3a57558ff0e7c4424f958404e92ac9a8e2ff08606c85738c2e21d280fc89d": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 8192,
+          "waves_per_eu": 2
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 4
+      },
+      "name": "triton_poi_fused_add_addmm_mul_view_8",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*fp32",
+        "in_ptr0": "*bf16",
+        "in_ptr1": "*bf16",
+        "in_ptr2": "*fp32",
+        "in_ptr3": "*bf16",
+        "in_ptr4": "*bf16",
+        "in_ptr5": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 1048576
+      },
+      "source_sha256": "05d0f93f1b2b8d085336ac78a9a69b88f08f3183086763805e23c7349363b413"
+    },
+    "ac0f788662b72f64ac37dae2bd778201dd104cce7a432d989c9e1847cf6427ee": {
+      "config": {
+        "kwargs": {},
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 2,
+        "num_warps": 8
+      },
+      "name": "triton_tem_fused_add_convolution_mul_native_layer_norm_permute_slice_unsqueeze_view_29",
+      "signature": {
+        "arg_W": "*fp32",
+        "arg_X": "*fp32",
+        "out_ptr0": "*fp32"
+      },
+      "size_hints": null,
+      "source_sha256": "54b13d3cf644ce8d74a529332979f48abd27b8f893b911a08a98ac8837bd823d"
+    },
+    "acbadacc6d1356784afc62e863df1a5af1289110b466ebd062cec7fa81d1eed1": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 512,
+          "waves_per_eu": 8
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 4
+      },
+      "name": "triton_poi_fused_add_clone_convolution_exp_mul_permute_relu_select_unsqueeze_view_43",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_ptr0": "*fp32",
+        "out_ptr0": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 2097152
+      },
+      "source_sha256": "600f94a4b90ea949e1b77961c0f1b0668241c0794305b8e341e723f13bd7a516"
+    },
+    "aecd30cdeb94e6a9b862bc97e653f93a1bcc7038cd17b06293b7111df56123f8": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 1024,
+          "waves_per_eu": 4
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 8
+      },
+      "name": "triton_poi_fused_relu_12",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 2097152
+      },
+      "source_sha256": "a8dd4f2915e23a7dd3db668bea3b05fa80b1d3205086001039c9bc166d3276a6"
+    },
+    "afc34cf089b05459c653eccf9f5bf0e443890eed924e61971142f096f69f4384": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 512
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 4
+      },
+      "name": "triton_poi_fused_add_addmm_mul_view_3",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_ptr0": "*fp32",
+        "in_ptr1": "*bf16",
+        "in_ptr2": "*bf16",
+        "in_ptr3": "*fp32",
+        "in_ptr4": "*bf16",
+        "in_ptr5": "*bf16",
+        "in_ptr6": "*fp32",
+        "ks0": "i64",
+        "out_ptr0": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 8388608
+      },
+      "source_sha256": "c586f648bb62ebde1a86c5cadf169221e5a0d265c89c300b9474c6ea736a0982"
+    },
+    "b08534cddc6f51ba82f4047f336c647ffdbb83a2033e01dc80e2170b2afeaed1": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 1
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 1
+      },
+      "name": "triton_per_fused__to_copy_add_addmm_mul_native_layer_norm_view_4",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_ptr0": "*fp32",
+        "in_ptr1": "*bf16",
+        "in_ptr2": "*bf16",
+        "in_ptr3": "*fp32",
+        "in_ptr4": "*fp32",
+        "in_ptr5": "*fp32",
+        "out_ptr2": "*bf16",
+        "r0_numel": "i32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "r0_": 1024,
+        "x": 1024
+      },
+      "source_sha256": "519ee91d076a7ec7ddb8d3f01f7ba59839c3453cee60b97151a6dd0e133fbdcc"
+    },
+    "b30ec72fd3ff55167dd2afc2facfb89ed2ab2194ca83a3cfd173ed99d4a20bb0": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 8192,
+          "waves_per_eu": 8
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 2,
+        "num_warps": 2
+      },
+      "name": "triton_poi_fused_add_convolution_mul_native_layer_norm_permute_slice_unsqueeze_view_19",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*fp32",
+        "in_ptr0": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 16777216
+      },
+      "source_sha256": "9fd38854437c1e5d500c555122e80e03e7e66b0a4e525d329d6125ca712e80a4"
+    },
+    "b3f2b2c9a9b91cd4219618b2fb63c39434ccb29e7f3d326b900519fea7e5a81f": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 512,
+          "waves_per_eu": 4
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 2
+      },
+      "name": "triton_poi_fused_convolution_relu_8",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*fp32",
+        "in_ptr0": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 524288
+      },
+      "source_sha256": "bad3aa824f25f7bd2d5ea5c088831528b47a671776a5aee25304c4d938488d7b"
+    },
+    "b6b201d5ca8f76b293c1250f87929611ac56ccea626300c6e5717e25658f427b": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 2048,
+          "waves_per_eu": 1
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 2,
+        "num_warps": 8
+      },
+      "name": "triton_poi_fused__scaled_dot_product_flash_attention__to_copy_add_cat_mul_neg_permute_split_unbind_view_3",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_ptr0": "*fp32",
+        "in_ptr1": "*fp32",
+        "in_ptr2": "*fp32",
+        "in_ptr3": "*fp32",
+        "out_ptr0": "*bf16",
+        "out_ptr1": "*bf16",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 1048576
+      },
+      "source_sha256": "bae69d27f9f12f9f2fad5c87d427737266a60a9e3af4ecc19c9caee8c0b99d17"
+    },
+    "b820327367a121aa413a12bb3c77a9a6b631b06f0b783f4b98e0bbf8bacc25d9": {
+      "config": {
+        "kwargs": {},
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 2,
+        "num_warps": 8
+      },
+      "name": "triton_tem_fused__to_copy__unsafe_index_add_arange_clamp_clone_convolution_mul_relu_sub_view_13",
+      "signature": {
+        "arg_A": "*fp32",
+        "arg_B": "*fp32",
+        "in_ptr0": "*fp32",
+        "out_ptr0": "*fp32"
+      },
+      "size_hints": null,
+      "source_sha256": "32611b0d931fac4bd040c528a2b2fca4b3389d8e44a4d6d8071fe70fe0c1ff33"
+    },
+    "b8335e5ff729c8c2f58fca551467ddd5df5768675fc6ddd838c6dbbb59ced73b": {
+      "config": {
+        "kwargs": {},
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 2,
+        "num_warps": 4
+      },
+      "name": "triton_tem_fused__to_copy__unsafe_index_add_arange_clamp_clone_convolution_mul_relu_sub_view_7",
+      "signature": {
+        "arg_A": "*fp32",
+        "arg_B": "*fp32",
+        "in_ptr0": "*fp32",
+        "out_ptr0": "*fp32"
+      },
+      "size_hints": null,
+      "source_sha256": "dfc7123da1cb944280d2dfe0d5d01608f86a3581d73ad025ce19ba13e5eacf01"
+    },
+    "b8f3fc6c51d38e447b4086718c0e0385f978edefb0cdb7ab1e16cf5923ff3b1d": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 512
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 4
+      },
+      "name": "triton_poi_fused_clone_unsqueeze_0",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_ptr0": "*bf16",
+        "ks0": "i64",
+        "ks1": "i64",
+        "ks2": "i64",
+        "ks3": "i64",
+        "out_ptr0": "*bf16",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 8388608
+      },
+      "source_sha256": "b39f9c98875f475266a39101dac486987b0458d2506791cbc320f96cdf46d49f"
+    },
+    "bb98c5bb2d3163e8550eca56e17331d97093104830d4837968d311c29d7239e3": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 1
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 1
+      },
+      "name": "triton_per_fused__to_copy_add_addmm_mul_native_layer_norm_view_0",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_ptr0": "*fp32",
+        "in_ptr1": "*bf16",
+        "in_ptr2": "*bf16",
+        "in_ptr3": "*fp32",
+        "in_ptr4": "*fp32",
+        "in_ptr5": "*fp32",
+        "ks0": "i64",
+        "ks1": "i64",
+        "out_ptr2": "*bf16",
+        "r0_numel": "i32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "r0_": 1024,
+        "x": 1024
+      },
+      "source_sha256": "fe8cb847164f7892bcd256b029a462f0eeecada94478088cf919c04077910e88"
+    },
+    "bf19d1b99e5f6a4280258f42d9475b54d52ef1587f6afe404d0fc3770bd5cdab": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 8192
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 8
+      },
+      "name": "triton_poi_fused__to_copy__unsafe_index_add_arange_clamp_clone_convolution_mul_relu_sub_view_32",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*fp32",
+        "in_ptr0": "*fp32",
+        "in_ptr1": "*fp32",
+        "in_ptr2": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 33554432
+      },
+      "source_sha256": "443e41ab16f8a5f53a5ec27f606f0958e42b62590e2522a1d2fb3d2210f98a9c"
+    },
+    "bf669ca2a1071f17a27402680fbf483a36587aa8e2afc5ebd531b5c70e07ae06": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 256,
+          "YBLOCK": 4,
+          "waves_per_eu": 4
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 4
+      },
+      "name": "triton_poi_fused__to_copy_arange_cat_cos_div_expand_linspace_mul_permute_pow_reciprocal_select_sin_stack_unsqueeze_view_26",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "YBLOCK": "constexpr",
+        "in_out_ptr0": "*fp32",
+        "in_ptr0": "*fp64",
+        "in_ptr1": "*fp64",
+        "xnumel": "i32",
+        "ynumel": "i32"
+      },
+      "size_hints": {
+        "x": 256,
+        "y": 1024
+      },
+      "source_sha256": "aeaf536bd7b7a116a7f8ee0fceb8b35b28f6710756e5df74b4ae0eb33ee44bd3"
+    },
+    "c2f01e2c5a0ec9844bf8337cef054d6eab1ac5e23214166468e5fc282f1bb2fc": {
+      "config": {
+        "kwargs": {},
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 2,
+        "num_warps": 4
+      },
+      "name": "triton_tem_fused_add_clone_convolution_mul_permute_relu_unsqueeze_view_41",
+      "signature": {
+        "arg_A": "*fp32",
+        "arg_B": "*fp32",
+        "in_ptr0": "*fp32",
+        "out_ptr0": "*fp32"
+      },
+      "size_hints": null,
+      "source_sha256": "c2991a0dda6e29c7570b0717f46f8226d16f4c738190bb955516bc1831f4ec86"
+    },
+    "c829f28451ebe1d329d8af086950f257bc738f12748e5b2c265dcb280c9cd835": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 4
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 1
+      },
+      "name": "triton_per_fused__to_copy_native_layer_norm_permute_unbind_view_2",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_ptr0": "*bf16",
+        "in_ptr1": "*fp32",
+        "in_ptr2": "*fp32",
+        "out_ptr2": "*fp32",
+        "r0_numel": "i32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "r0_": 64,
+        "x": 16384
+      },
+      "source_sha256": "c1558ae54d534333a6bcfeb510c0327e997f7677b9c6f556a01f3636117e6efd"
+    },
+    "c84287ca011e9c48779413dee45ef807fa626eedfaca7c93f886bf9f5cd714e3": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 16
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 4
+      },
+      "name": "triton_per_fused__to_copy_native_layer_norm_permute_unbind_view_view_as_complex_1",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_ptr0": "*bf16",
+        "in_ptr1": "*fp32",
+        "in_ptr2": "*fp32",
+        "out_ptr2": "*fp64",
+        "r0_numel": "i32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "r0_": 64,
+        "x": 131072
+      },
+      "source_sha256": "6425804b95acacba1ac0967263bd9c87c350919fb03969e169c3fa623212eebf"
+    },
+    "c8defc8de564545f89357fa167cbcbc35e48c6eecd128a6c5894af4dbf42697d": {
+      "config": {
+        "kwargs": {},
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 2,
+        "num_warps": 4
+      },
+      "name": "triton_tem_fused_add_clone_convolution_relu_35",
+      "signature": {
+        "arg_A": "*fp32",
+        "arg_B": "*fp32",
+        "in_ptr0": "*fp32",
+        "out_ptr0": "*fp32"
+      },
+      "size_hints": null,
+      "source_sha256": "f578f5ae5f78c18073258cfd2dc498b478cb1d05e07ae6dcd24dccac97867598"
+    },
+    "c9e0fab28dfbdd9dfb6bd923814f77dca0a74cb2ea421ce4521fed706eede9d7": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 1024,
+          "waves_per_eu": 8
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 4
+      },
+      "name": "triton_poi_fused_add_convolution_mul_native_layer_norm_permute_slice_unsqueeze_view_5",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*fp32",
+        "in_ptr0": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 2097152
+      },
+      "source_sha256": "ad08f378e77942fd9da74d61bcadb20db6f3b3f5fd1667e525b5453a149b2fda"
+    },
+    "d0e148e7a636a6cd1419a8fea204cc80dee69a96094a51b9ab53a96e6c742088": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 512
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 4
+      },
+      "name": "triton_poi_fused_addmm_gelu_view_8",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*bf16",
+        "in_ptr0": "*bf16",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 33554432
+      },
+      "source_sha256": "f6c6683b5dcaf6c5184a8fbf43d856a1ebd37742b826d526ea9a6695c40a924d"
+    },
+    "d17a326229e218fd7736aaec36a0a70ff9a33d48e28429dfad7d6a6d0389bfe9": {
+      "config": {
+        "kwargs": {},
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 2,
+        "num_warps": 4
+      },
+      "name": "triton_tem_fused_convolution_13",
+      "signature": {
+        "arg_W": "*fp32",
+        "arg_X": "*fp32",
+        "out_ptr0": "*fp32"
+      },
+      "size_hints": null,
+      "source_sha256": "cbed2cf6f126dcb0752723a5ba4277072d57134db29d7d3ca88d102d743db176"
+    },
+    "d308788b85441bfcc5852a4bee2b8275108d319eb2e725ca568d8795609ffc6f": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 4096
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 4
+      },
+      "name": "triton_poi_fused__scaled_dot_product_flash_attention__to_copy_add_cat_mul_neg_slice_split_transpose_unbind_view_2",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_ptr0": "*bf16",
+        "in_ptr1": "*fp32",
+        "in_ptr2": "*fp32",
+        "out_ptr1": "*bf16",
+        "out_ptr3": "*bf16",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 1048576
+      },
+      "source_sha256": "933950ea37a4609f50791706c03c57bb3c4caf88ca28990d4ac72dde82b94066"
+    },
+    "d4615f038da38d3be90e0135d6b1aa58d1b9b413204a3142bf96bfa2dc5d2290": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 128,
+          "YBLOCK": 32,
+          "waves_per_eu": 4
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 4
+      },
+      "name": "triton_poi_fused__to_copy__unsafe_index_add_arange_clamp_clone_convolution_mul_permute_relu_sub_unsqueeze_view_38",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "YBLOCK": "constexpr",
+        "in_ptr0": "*fp32",
+        "in_ptr1": "*fp32",
+        "in_ptr2": "*fp32",
+        "out_ptr0": "*fp32",
+        "xnumel": "i32",
+        "ynumel": "i32"
+      },
+      "size_hints": {
+        "x": 128,
+        "y": 2097152
+      },
+      "source_sha256": "af63062c0eb38259461a79db9636ffc59a4aad7a5896c7005eb3051bfe5225d5"
+    },
+    "d46f8062a03acc4dba58409311331d59dc742a605d59e49a0eb9e84a4706c04c": {
+      "config": {
+        "kwargs": {},
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 2,
+        "num_warps": 4
+      },
+      "name": "triton_tem_fused__to_copy__unsafe_index_add_arange_clamp_clone_convolution_mul_relu_sub_view_22",
+      "signature": {
+        "arg_A": "*fp32",
+        "arg_B": "*fp32",
+        "in_ptr0": "*fp32",
+        "out_ptr0": "*fp32"
+      },
+      "size_hints": null,
+      "source_sha256": "17d6fd1a8e00357653f36f9fa82bb83d5a2b2907e270786cdb70548e5093846a"
+    },
+    "d4d49decbb74167de8fbaec2689bf63acf48290c45a8291109bb94af55d4edba": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 2048,
+          "waves_per_eu": 1
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 2,
+        "num_warps": 8
+      },
+      "name": "triton_poi_fused_addmm_gelu_view_1",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*bf16",
+        "in_ptr0": "*bf16",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 4194304
+      },
+      "source_sha256": "a9920fabde2324d493b6d4dc15f261f533ca77df84bef2ac89ff4c3ae7c8695b"
+    },
+    "d5a9c542398b7082991a96f37945eaa4bebe9ef28bf0da723fa1c40176036ff3": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 2048,
+          "waves_per_eu": 8
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 8
+      },
+      "name": "triton_poi_fused_add_convolution_native_layer_norm_permute_slice_view_2",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*fp32",
+        "in_ptr0": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 262144
+      },
+      "source_sha256": "b4289388bad960b406d6ef3d01d0e527f36ada2be0f7b6c50b40ccae29d4cb57"
+    },
+    "d8884834eea9d99479df84928b86584f1ae93d6eb63e11d8e3e46ed55190905d": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 2048,
+          "waves_per_eu": 8
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 2
+      },
+      "name": "triton_poi_fused_relu_8",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 262144
+      },
+      "source_sha256": "c519e5960b25048c0118a957bfb1b2580b3e829b954b48da0f53c4e459ef9846"
+    },
+    "dd4ce1f65fde9b0d0ba7f082a0a418819323518428509dd8981f44aed3dec804": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 4
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 1
+      },
+      "name": "triton_per_fused__to_copy_native_layer_norm_permute_unbind_view_1",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_ptr0": "*bf16",
+        "in_ptr1": "*fp32",
+        "in_ptr2": "*fp32",
+        "out_ptr2": "*fp64",
+        "r0_numel": "i32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "r0_": 64,
+        "x": 16384
+      },
+      "source_sha256": "4a536d88f9b82a6cd74b9ea64b163f79938dc88d29fadea815e197d34b6559a7"
+    },
+    "dd951fe64fba32773d223e4115f35d16e90a04193fc26844fb618057729de3fb": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 128,
+          "waves_per_eu": 4
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 4
+      },
+      "name": "triton_poi_fused_convolution_relu_10",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*fp32",
+        "in_ptr0": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 262144
+      },
+      "source_sha256": "d43f785bc81fbb5d10862c815857da891a506658cbb894ffa8be7cf58511cae3"
+    },
+    "df4d248538de99c2b4cf8f6b08f4f84c3bf625d4ed79844a62bf6b52b7c05c8d": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 256,
+          "waves_per_eu": 4
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 2,
+        "num_warps": 4
+      },
+      "name": "triton_poi_fused_relu_6",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 524288
+      },
+      "source_sha256": "55d3fb1e15e1f814f08b8d12f3dc7e92afe09630cc0fdfc23bc267c7e5044b7d"
+    },
+    "e01297ed831fe45c5c811f4ff765fa084526e33b4a0a78f901f65088a210c695": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 512,
+          "waves_per_eu": 4
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 8
+      },
+      "name": "triton_poi_fused_arange_div_expand_linspace_mul_permute_pow_reciprocal_select_stack_unsqueeze_view_36",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "out_ptr0": "*fp64",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 262144
+      },
+      "source_sha256": "8cf2874bac92b4513e25d52e1289b7a08f1d88758e9be5858c86542ed6ec9b62"
+    },
+    "e6f7c649d9979dfc494984459c91c34fba7d6cfb9924e28e3dd5cb498d484a80": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 8192,
+          "waves_per_eu": 2
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 4
+      },
+      "name": "triton_poi_fused_add_addmm_mul_view_8",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*fp32",
+        "in_ptr0": "*bf16",
+        "in_ptr1": "*bf16",
+        "in_ptr2": "*fp32",
+        "in_ptr3": "*bf16",
+        "in_ptr4": "*bf16",
+        "in_ptr5": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 8388608
+      },
+      "source_sha256": "d9c8e3ed9bd4051d98158160fdc1b5b72269abfd90fd24ff197ec78f7db1b34e"
+    },
+    "ebae390d100fa4022d0c02e62298b5955331032848171a659e39f27d537c8e72": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 512
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 4
+      },
+      "name": "triton_poi_fused_addmm_gelu_view_5",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*bf16",
+        "in_ptr0": "*bf16",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 33554432
+      },
+      "source_sha256": "18325fb9b0c1e4324324cdfcc1d3e16ac6daef7da6dbc53928aa9fe88d297dd6"
+    },
+    "ec67dfc7bed065b295202b3e601878fce6c4649e1fa962774a756427e8937910": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 4096
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 4
+      },
+      "name": "triton_poi_fused_clone_transpose_4",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_ptr0": "*bf16",
+        "out_ptr0": "*bf16",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 1048576
+      },
+      "source_sha256": "b33c1426a48bf6c362e20e59af49c5a438b998315f6b318107393ba12517bb7d"
+    },
+    "edb06d4e159fea39d36f96c3fc6bd0b913f6a28564882ba551035659550dfbeb": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 256,
+          "waves_per_eu": 4
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 8
+      },
+      "name": "triton_poi_fused_relu_17",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 1048576
+      },
+      "source_sha256": "60fedf405c56c0d966e8de759deaa64bf8802b05d4b1fba9f1db6fc93f07003b"
+    },
+    "ee3ce4be8580ab94020787ae3be8b21c577573a87fdd7230de803b8aba2ea256": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 8,
+          "YBLOCK": 128,
+          "waves_per_eu": 8
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 4
+      },
+      "name": "triton_poi_fused__to_copy__unsafe_index_add_arange_clamp_clone_convolution_mul_relu_sub_view_21",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "YBLOCK": "constexpr",
+        "in_ptr0": "*fp32",
+        "in_ptr1": "*fp32",
+        "in_ptr2": "*fp32",
+        "out_ptr1": "*fp32",
+        "xnumel": "i32",
+        "ynumel": "i32"
+      },
+      "size_hints": {
+        "x": 16384,
+        "y": 256
+      },
+      "source_sha256": "a80bfbf01289e30fea860d0c06dacb9bfa5a04b344252ec2ad35be3a4af9ac37"
+    },
+    "f0f80bbc4fe3016ec61b03c4a4a4a37ec839a5749b4b974ddad47a31cc3bab90": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 256,
+          "waves_per_eu": 2
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 2
+      },
+      "name": "triton_poi_fused_arange_div_expand_linspace_mul_permute_pow_reciprocal_select_stack_unsqueeze_view_35",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "out_ptr0": "*fp64",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 262144
+      },
+      "source_sha256": "5b2d2dd7d3072106fc28988b7cab69243451cc7e489016b9df20284e3b469961"
+    },
+    "f39a2390594f0dfd57a2afdd6231502c6116a0a31a07bb1871b123042be4045c": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 2,
+          "waves_per_eu": 4
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 16
+      },
+      "name": "triton_poi_fused_arange_div_expand_linspace_mul_permute_pow_reciprocal_select_stack_unsqueeze_view_2",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "out_ptr0": "*fp64",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 1024
+      },
+      "source_sha256": "dba797e542a5b5aeb9df12c9b961ff4e5ad67230b64f5e58378d83b2bc1ca3e9"
+    },
+    "f39ca0942e43b79273c837091fb27f577625b00ea6cf985ed14069197629f9e0": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 2048,
+          "waves_per_eu": 1
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 2,
+        "num_warps": 8
+      },
+      "name": "triton_poi_fused_clone_transpose_3",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_ptr0": "*bf16",
+        "out_ptr0": "*bf16",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 1048576
+      },
+      "source_sha256": "3620730742cc4c0ed75f3525e9b7a21a22994415fa7ae0353367c2140346858c"
+    },
+    "f4891c73f61058dfd2bcd10102b108ad74f23274ad0aa4713c81e82f5dffa144": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 8192,
+          "waves_per_eu": 1
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 4
+      },
+      "name": "triton_poi_fused_relu_27",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_out_ptr0": "*fp32",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 4194304
+      },
+      "source_sha256": "17c2e84416e985425cadcd5eefebf423dd8cebc21d2763c742b7a62f04fa99e5"
+    },
+    "fe614f0f9eee582bdbb72782cdcc90bd4d78b73d2f63f387271002159a1eb843": {
+      "config": {
+        "kwargs": {
+          "XBLOCK": 1024
+        },
+        "maxnreg": null,
+        "num_ctas": 1,
+        "num_stages": 1,
+        "num_warps": 4
+      },
+      "name": "triton_poi_fused__scaled_dot_product_flash_attention__to_copy_add_cat_mul_neg_permute_split_unbind_unsqueeze_view_5",
+      "signature": {
+        "XBLOCK": "constexpr",
+        "in_ptr0": "*fp32",
+        "in_ptr1": "*fp32",
+        "in_ptr2": "*fp32",
+        "out_ptr0": "*bf16",
+        "xnumel": "i32"
+      },
+      "size_hints": {
+        "x": 8388608
+      },
+      "source_sha256": "2643640b7b6f5fcfd9ee38639727d218f0bbd2cf705dea7d2ffaf935d1b87c69"
+    }
+  },
+  "runtime": [
+    "2.10.0+rocm7.0",
+    "7.0.51831",
+    "3.6.0"
+  ]
+}
