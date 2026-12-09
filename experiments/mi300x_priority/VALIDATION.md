@@ -36,6 +36,25 @@ diagnostic on the warmed retry caches. It passed the depth threshold on
 three full runs at 45.959–45.981 FPS. These runs used experimental diagnostic
 code and did not meet the throughput target.
 
+On the retry caches, moving the depth head to a side stream and running
+the camera head on the main stream still produced non-finite intrinsics. Using persistent buffers for the camera token, frame index,
+and pose did not pass either. Three runs reported non-finite intrinsics
+and the completed University run had a maximum sampled depth error of
+116.99%. The diagnostic saw a zero FoV directly in the emitted pose
+encoding on failed frames, yielding an infinite focal length.
+
+The original concurrent graph was also replayed three times after detecting
+a bad University frame, before advancing the stream or committing its KV
+slot. The three replays produced different pose vectors with finite output.
+Their maximum absolute depth differences from the failed replay were under
+0.00047. This shows that a finite-only check would miss the pose instability.
+
+A separate source-only trial recovered 48 compiler launch decisions by
+matching generated Triton bodies, argument signatures and size hints.
+This raised coverage from 79 to 127 of 130 observed tuner identities.
+The cold rebuild verified the expected attention code object and then
+stopped in the first Courthouse repeat with a non-finite prediction.
+
 The earlier downstream freeze passed separate cold-cache validation.
 Those results apply to the downstream source tree and are independent of
 the upstream candidate studied here.
