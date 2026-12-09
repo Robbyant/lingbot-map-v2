@@ -1,5 +1,39 @@
 # MI300X profile validation
 
+## Full-length Bund follow-up
+
+The 480-frame Bund replay exposed another unstable FP32 camera projection
+under parallel HIP Graph replay. At zero-based frame 14, a same-input,
+same-KV serial/parallel comparison matched through trunk LayerNorm. The
+first difference was in the first refinement's pose MLP input projection.
+Its first 64 outputs differed, with maximum absolute error 2.3721.
+The opt-in graph now uses the FP32 Triton projection for the remaining
+conditioning and pose MLP linear operations.
+
+This source rebuild started with empty Triton and Inductor caches. All six
+replays verified the expected gfx942 attention code object. Every Bund
+input was committed in order. FPS and P95 use frame index 80 onward.
+
+| Sequence | Repeat | Frames | Full-window FPS | P95 frame time |
+|---|---:|---:|---:|---:|
+| Courthouse | 1 | 286 | 48.222 | 20.945 ms |
+| Courthouse | 2 | 286 | 48.466 | 20.883 ms |
+| University | 1 | 324 | 48.415 | 20.885 ms |
+| University | 2 | 324 | 48.421 | 20.893 ms |
+| Bund | 1 | 480 | 47.571 | 21.337 ms |
+| Bund | 2 | 480 | 47.465 | 21.430 ms |
+
+The full Courthouse and University outputs were compared with the accepted
+downstream frozen replay. The maximum relative depth error was 0.2807%,
+the largest difference at a prior outlier position was 0.0258%, and the
+maximum absolute pose matrix difference was 9.54e-07.
+
+Bund P99 frame times were 21.446, 21.546 ms. The two Bund runs matched bit-for-bit
+on camera-to-world matrices, encoded poses, and intrinsics. Across
+70,778,880 paired depth pixels, the largest repeat-to-repeat
+relative error was 0.2134%. No depth pixel
+exceeded 1% in any of the comparisons above, and all outputs were finite.
+
 ## Public-input reproduction with 07509ea
 
 A fresh source export on Ubuntu 24.04 and Python 3.12 used the pinned public

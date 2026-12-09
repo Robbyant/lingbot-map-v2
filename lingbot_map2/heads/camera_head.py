@@ -145,7 +145,7 @@ class CameraHead(nn.Module):
                     self.embed_pose(conditioning)
                 ).chunk(3, dim=-1)
             else:
-                embedding = self.embed_pose(conditioning)
+                embedding = project_fp32(conditioning, self.embed_pose)
                 activated = self.poseLN_modulation[0](embedding)
                 shift, scale, gate = project_fp32(activated, self.poseLN_modulation[1]).chunk(3, dim=-1)
             modulated = gate * (self.adaln_norm(tokens) * (1 + scale) + shift)
@@ -157,7 +157,13 @@ class CameraHead(nn.Module):
                     modulated = block.forward_static(
                         modulated, bank, layer, index, fast_weights[layer]
                     )
-            delta = self.pose_branch(self.trunk_norm(modulated))
+            if index is None:
+                delta = self.pose_branch(self.trunk_norm(modulated))
+            else:
+                branch = self.pose_branch
+                hidden = project_fp32(self.trunk_norm(modulated), branch.fc1)
+                hidden = branch.drop(branch.act(hidden))
+                delta = branch.drop(project_fp32(hidden, branch.fc2))
             prediction = delta if prediction is None else prediction + delta
             poses.append(
                 activate_pose(

@@ -8,8 +8,8 @@ The experiment builds the Triton paged-attention specialization from source and
 applies scoped wave priority through the PV phase. It verifies the gfx942 ISA and
 executable ELF text, then checks the code object actually loaded by each replay.
 A source-keyed launch profile pins matching compiler choices, including the
-prefix Q/K LayerNorm configurations. The optional camera graph uses a dedicated
-FP32 projection for pose modulation. See [VALIDATION.md](VALIDATION.md) for the
+prefix Q/K LayerNorm configurations. The optional camera graph uses dedicated
+FP32 projections for pose conditioning, modulation, and output. See [VALIDATION.md](VALIDATION.md) for the
 cold-cache replay and numerical comparisons.
 
 ## Reproduce from public inputs
@@ -83,6 +83,44 @@ To compare both repeats with the historical depth baseline used in the
 `target40-integrated-courthouse-0.npz` and
 `target40-integrated-university-0.npz`. The full-depth and pose table in that
 report uses the downstream frozen replay outputs as an additional reference.
+
+## Full-length Bund check
+
+After completing the cold-cache validation above, download the pinned Bund
+archive into the same input directory. This check commits each of the 480
+frames with the same 64-frame window and keeps complete depth and pose outputs.
+
+```bash
+hf download robbyant/lingbot-map-v2-examples bund.tar \
+  --repo-type dataset --revision 77831cf5b9ec3ff960d5e0833275d0a03e8bb258 \
+  --local-dir "$assets"
+(
+  set -e
+  cd "$assets"
+  printf '%s  %s\n' ef6eb839c63e1c511965304fb6df36fa67626954240478665b6867389bd7219e bund.tar \
+    | sha256sum -c -
+  tar -xf bund.tar
+)
+
+out="$PWD/mi300x-validation"
+(
+  set -e
+  for repeat in 1 2; do
+    PYTHONPATH="$PWD" TRITON_CACHE_DIR="$out/triton" TORCHINDUCTOR_CACHE_DIR="$out/inductor" \
+      TRITON_KERNEL_OVERRIDE=0 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 \
+      python experiments/mi300x_priority/benchmark.py \
+        --checkpoint-dir "$assets/model" --input-root "$assets" \
+        --scene bund --output "$out/bund-r$repeat.json" --capture-all \
+        --pacer "$out/encoder_pacing.so" --code-stage priority \
+        --code-manifest "$out/priority-code.json"
+  done
+)
+```
+
+For development headers outside the toolchain's default search path, set
+`CPATH` to the same directories supplied to the cold runner with
+`--include-dir`. Review Bund's repeat-to-repeat output in
+`bund-r1.complete.npz` and `bund-r2.complete.npz`.
 
 ## Streaming API
 

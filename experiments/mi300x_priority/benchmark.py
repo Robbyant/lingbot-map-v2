@@ -33,7 +33,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkpoint-dir", type=Path, required=True)
     parser.add_argument("--input-root", type=Path, required=True)
-    parser.add_argument("--scene", choices=("courthouse", "university"), required=True)
+    parser.add_argument("--scene", choices=("courthouse", "university", "bund"), required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--pacer", type=Path, required=True)
     parser.add_argument("--code-stage", choices=("vanilla", "priority"), required=True)
@@ -49,7 +49,7 @@ def main():
     assert geometry == dict(width=512, height=288, sliding_window=64), geometry
     paths = sorted(p for p in (args.input_root / args.scene).iterdir()
                    if p.is_file() and p.suffix.lower() in {".jpg", ".jpeg", ".png"})
-    required = {"courthouse": 286, "university": 324}[args.scene]
+    required = {"courthouse": 286, "university": 324, "bund": 480}[args.scene]
     assert len(paths) == required, (args.scene, len(paths))
     if args.build_frames is not None:
         assert 17 <= args.build_frames <= required
