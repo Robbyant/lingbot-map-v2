@@ -1,6 +1,43 @@
 # MI300X profile validation
 
-## Upstream candidate based on 6d38be3
+## Cold-cache validation of the pose modulation fix
+
+A serial versus parallel replay used the same camera token, frame index,
+and historical KV at University frame 112 (zero-based). The input, token
+normalization, embedding and SiLU output matched exactly. The first
+difference was in the first refinement's FP32 pose modulation projection.
+Its 16 outputs at offsets 192–207 differed, with maximum absolute error
+0.2939856. The fix runs that single-token linear projection with a Triton
+FP32 matrix-vector kernel in the opt-in camera graph.
+
+Triton and Inductor both started empty. Each of the four runs loaded the
+verified gfx942 priority code object. Single MI300X ran 512 × 288 with a
+64-frame window, BF16 backbone and encoder, and one-frame lookahead.
+Throughput and P95 use frame index 80 onward. All depth pixels and all
+camera-to-world matrices were compared with the accepted downstream
+48 FPS run. The four replays covered 1,220 frames and 179,896,320 depth
+pixels. Every output was finite.
+
+| Sequence | Repeat | Frames | Full-window FPS | P95 frame time | Max full-depth relative error | Max pose matrix absolute error |
+|---|---:|---:|---:|---:|---:|---:|
+| Courthouse | 1 | 286 | 48.027 | 21.060 ms | 0.1800% | 2.98e-07 |
+| Courthouse | 2 | 286 | 48.068 | 21.037 ms | 0.1857% | 2.98e-07 |
+| University | 1 | 324 | 47.839 | 21.084 ms | 0.3754% | 4.77e-07 |
+| University | 2 | 324 | 47.897 | 21.061 ms | 0.2647% | 4.77e-07 |
+
+No depth pixel exceeded 1% relative error. The largest error at a prior
+outlier location was 0.0156%. Maximum translation and rotation differences
+were 5.36e-07 model units and 1.75e-05 degrees.
+
+The ROCm suite passed four tests, including tail-page and KV rollback
+coverage. One NVIDIA-only test was skipped. On GB10, the CUDA default
+FlashInfer path rebuilt from an empty cache and matched upstream main's
+SDPA comparison (maximum absolute error 0.001953125 over three BF16 frames).
+Three CUDA tests passed and two ROCm tests were skipped. Two tests passed
+with the GPU hidden. A small synthetic checkpoint exercised strict loading
+and the eager CameraHead on CPU and CUDA.
+
+## Earlier upstream candidate before the pose modulation fix
 
 Single MI300X (gfx942), PyTorch 2.10.0+rocm7.0, and Triton 3.6.0.
 The benchmark used 512 × 288 inputs, a 64-frame window, BF16 backbone and

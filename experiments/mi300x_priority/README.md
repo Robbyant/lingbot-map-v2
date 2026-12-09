@@ -8,9 +8,9 @@ The experiment builds the Triton paged-attention specialization from source and
 applies scoped wave priority through the PV phase. It verifies the gfx942 ISA and
 executable ELF text, then checks the code object actually loaded by each replay.
 A source-keyed launch profile pins matching compiler choices, including the
-prefix Q/K LayerNorm configurations. The upstream candidate has an intermittent
-accuracy failure under cold-cache validation. See [VALIDATION.md](VALIDATION.md)
-for the measured results.
+prefix Q/K LayerNorm configurations. The optional camera graph uses a dedicated
+FP32 projection for pose modulation. See [VALIDATION.md](VALIDATION.md) for the
+cold-cache replay and numerical comparisons.
 
 ## Reproduce
 
@@ -43,3 +43,6 @@ measures throughput from frame index 80 onward and requires at least 47 FPS in
 each run. Validation compares the sampled depth to the supplied references and
 requires zero pixels above 1% relative error. See [VALIDATION.md](VALIDATION.md)
 for the environment and results.
+
+Pass `--capture-all` to save complete depth, pose, and intrinsics arrays as
+`*.complete.npz` files alongside the timed results.

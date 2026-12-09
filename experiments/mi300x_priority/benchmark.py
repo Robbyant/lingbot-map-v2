@@ -39,6 +39,8 @@ def main():
     parser.add_argument("--code-stage", choices=("vanilla", "priority"), required=True)
     parser.add_argument("--code-manifest", type=Path)
     parser.add_argument("--build-frames", type=int)
+    parser.add_argument("--capture-all", action="store_true",
+                        help="Write depth, pose and intrinsics for every committed frame")
     args = parser.parse_args()
     if args.code_stage == "priority" and args.code_manifest is None:
         parser.error("--code-manifest is required to validate a priority replay")
@@ -116,6 +118,8 @@ def main():
     stream_module.unpack_cpu_predictions = unpack
     model.prepare = consume_validated
     timings, committed, snapshots = [], [], {}
+    capture_keys = ("frame_indices", "depth", "poses_c2w", "pose_enc", "intrinsics")
+    complete = {key: [] for key in capture_keys} if args.capture_all else {}
     snapshot_indices = {7, 8, 15, 16, 72, 73, 80, 81, 114, 115, 228, 229, len(paths)-1}
     try:
         with ThreadPoolExecutor(1) as decoder, model.create_stream(hip_graph=True) as stream, torch.cuda.stream(consumer):
@@ -155,6 +159,8 @@ def main():
                     array = np.asarray(value)
                     if not np.isfinite(array).all():
                         raise RuntimeError(f"Non-finite {key} at frame {idx}")
+                    if key in complete:
+                        complete[key].append(array.copy())
                     if idx in snapshot_indices:
                         snapshots[f"{idx}_{key}"] = array.copy()
             assert committed == list(range(len(paths))) and stream.frame_count == len(paths)
@@ -190,6 +196,9 @@ def main():
     args.output.parent.mkdir(parents=True, exist_ok=True)
     np.savez(args.output.with_suffix(".npz"), **snapshots)
     args.output.write_text(json.dumps(record, indent=2) + "\n")
+    if complete:
+        np.savez(args.output.with_suffix(".complete.npz"),
+                 **{key: np.concatenate(values) for key, values in complete.items()})
     print({key: val for key, val in record.items() if key != "frame_ms"}, flush=True)
 
 

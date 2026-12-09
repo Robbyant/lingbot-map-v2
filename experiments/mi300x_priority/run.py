@@ -24,6 +24,8 @@ def main():
     parser.add_argument("--include-dir", type=Path, action="append", default=[])
     parser.add_argument("--hipcc", default="/opt/rocm/bin/hipcc")
     parser.add_argument("--objcopy", default="/opt/rocm/llvm/bin/llvm-objcopy")
+    parser.add_argument("--capture-all", action="store_true",
+                        help="Export complete depth, pose and intrinsics arrays")
     parser.add_argument("--reference-inductor-cache", type=Path,
                         help="Isolate a copy of the original validated Inductor cache")
 
@@ -70,6 +72,8 @@ def main():
         cmd = [sys.executable, str(HERE / "benchmark.py"),
                "--checkpoint-dir", str(args.checkpoint_dir), "--input-root", str(args.input_root),
                "--scene", scene, "--output", str(f), "--pacer", str(pacer), "--code-stage", stage]
+        if args.capture_all:
+            cmd.append("--capture-all")
         if stage == "priority":
             cmd += ["--code-manifest", str(manifest)]
         if frames is not None:
