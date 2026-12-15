@@ -14,7 +14,7 @@ class PagedKVCache:
     One physical page per frame's patch tokens; all chronological special tokens
     occupy a packed tail. Only page IDs change on eviction or rollback. One free
     patch page and uncommitted special slots protect live state from failed heads.
-    Metadata and one FlashInfer plan are shared across all layers.
+    Metadata and one attention plan are shared across all layers.
     """
 
     def __init__(
@@ -31,9 +31,8 @@ class PagedKVCache:
         device="cuda",
         dtype=torch.bfloat16,
         offload_kv=False,
+        attention_backend="flashinfer",
     ):
-        import flashinfer
-
         if min(layers, heads, dim, patches, special, scale, window) <= 0:
             raise ValueError(
                 "paged cache dimensions, prefix and window must be positive"
@@ -54,7 +53,28 @@ class PagedKVCache:
         # One extra patch page makes failed/transient steps independent of eviction.
         self.patch_pages = min(scale + window, capacity) + 1
         self.special_pages = math.ceil((capacity + 1) * special / patches)
-        layer_shape = (self.patch_pages + self.special_pages, 2, patches, heads, dim)
+        self.total_pages = self.patch_pages + self.special_pages
+        layer_shape = (self.total_pages, 2, patches, heads, dim)
+        self.attention_backend = attention_backend
+        self.attention_kernel = None
+        allocate_pool = torch.empty
+        if attention_backend == "triton":
+            if self.device.type != "cuda" or torch.version.hip is None:
+                raise RuntimeError("the experimental Triton cache requires ROCm")
+            arch = torch.cuda.get_device_properties(self.device).gcnArchName
+            if (
+                arch.split(":")[0] != "gfx942"
+                or (patches, special, heads, dim) != (576, 5, 16, 64)
+                or dtype != torch.bfloat16
+                or self.offload_kv
+            ):
+                raise ValueError("unsupported KV layout for the experimental MI300X profile")
+            from .rocm_paged_attention import PagedAttention
+
+            self.attention_kernel = PagedAttention(self.total_pages, self.device)
+            allocate_pool = self.attention_kernel.pool
+        elif attention_backend != "flashinfer":
+            raise ValueError(f"unsupported attention backend {attention_backend!r}")
         if self.offload_kv:
             try:
                 self.cpu_pool = [
@@ -72,19 +92,22 @@ class PagedKVCache:
             self.cpu_pool = None
             self.gpu_buf = None
             self.pool = [
-                torch.empty(layer_shape, device=device, dtype=dtype)
+                allocate_pool(layer_shape, device=device, dtype=dtype)
                 for _ in range(layers)
             ]
         self.active = collections.deque()
         self.free = list(range(self.patch_pages - 1, -1, -1))
         self.count = 0
         self.pending = None
-        self.workspace = torch.empty(64 << 20, dtype=torch.uint8, device=device)
-        self.wrapper = flashinfer.BatchPrefillWithPagedKVCacheWrapper(
-            self.workspace, kv_layout="NHD", backend="fa2"
-        )
+        if attention_backend == "flashinfer":
+            import flashinfer
 
-    def begin(self):
+            self.workspace = torch.empty(64 << 20, dtype=torch.uint8, device=device)
+            self.wrapper = flashinfer.BatchPrefillWithPagedKVCacheWrapper(
+                self.workspace, kv_layout="NHD", backend="fa2"
+            )
+
+    def begin(self, *, host_page_table=False):
         if self.pending is not None:
             raise RuntimeError("nested append")
         if self.count >= self.capacity:
@@ -100,7 +123,18 @@ class PagedKVCache:
         pages = [p for _, p in active] + list(
             range(self.patch_pages, self.patch_pages + math.ceil(tokens / self.patches))
         )
+        if host_page_table and self.attention_backend != "triton":
+            raise ValueError("host page tables require the experimental Triton backend")
         self.pending = {"page": page, "active": active, "written": set()}
+        if self.attention_backend == "triton":
+            self.pending.update(
+                page_ids=pages if host_page_table else torch.tensor(
+                    pages, dtype=torch.int32, device=self.device
+                ),
+                page_count=len(pages),
+                last_len=tokens % self.patches or self.patches,
+            )
+            return
         self.wrapper.plan(
             torch.tensor(
                 [0, self.patches + self.special], dtype=torch.int32, device=self.device
@@ -148,6 +182,14 @@ class PagedKVCache:
             raise RuntimeError("query before write")
         if q.dtype != self.dtype:
             raise TypeError("query dtype mismatch")
+        if self.attention_backend == "triton":
+            return self.attention_kernel.run(
+                q.contiguous(),
+                self.pool[layer],
+                self.pending["page_ids"],
+                self.pending["page_count"],
+                self.pending["last_len"],
+            )
         if self.offload_kv:
             pool_l = self.cpu_pool[layer]
             used_patch_max = max(p for _, p in self.pending["active"]) + 1
