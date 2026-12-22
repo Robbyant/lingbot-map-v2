@@ -313,7 +313,7 @@ You can also display a completed `infer.py` run without loading a model or using
 python demo.py --predictions outputs/sequence --mask-sky
 ```
 
-The run must include depth and its original images must remain accessible at the
+The run must include depth, and its original images must remain accessible at the
 paths recorded in `manifest.json`. The viewer uses the recorded processed image
 size to align RGB colors with predicted depth.
 
