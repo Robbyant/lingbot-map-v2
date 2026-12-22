@@ -760,7 +760,7 @@ all-image fallback or an intersection of confidence masks.
 | --- | --- | --- |
 | CroCoDL | Raycast the official simplified NavVis mesh at 256×192; reference depth `(0.1,50)` m; apply common footprint. | Up to 250,000 evenly indexed pixel correspondences for Umeyama Sim(3), 0.02m voxels, rigid point-to-point ICP at 0.1m for 30 iterations. |
 | EuRoC | Use `"scan": "data.ply"` instead of mesh. Project the original Leica scan into 256×160 views; keep the nearest positive-z point per pixel in `(0.1,20)` m and the visible scan union. | Camera-center Sim(3), 0.02m voxels, rigid ICP at 0.1m for 30 iterations. |
-| Oxford | Use `"depth_grid": "depth.npy"` `[N,388,518]` and `"grid_intrinsics": "K.npy"` `[N,3,3]`, associated to the prepared metric RGB and GT poses. Shared footprint is rows `[50,338)`. | GT depth `(0.1,200)` m for metrics; GT `<80m` only for Sim(3) correspondences. 0.05m voxels and rigid ICP at 0.5m for 20 iterations. |
+| Oxford | Use `"depth_grid": "depth.npy"` `[N,388,518]` and `"grid_intrinsics": "K.npy"` `[N,3,3]`, associated with the prepared metric RGB and GT poses. Shared footprint is rows `[50,338)`. | GT depth `(0.1,200)` m for metrics; GT `<80m` only for Sim(3) correspondences. 0.05m voxels and rigid ICP at 0.5m for 20 iterations. |
 
 The implementation follows the frozen scoring order: Sim(3), voxel downsampling,
 then rigid ICP on the voxelized clouds. CD is half the sum of the two mean nearest
